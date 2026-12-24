@@ -6,7 +6,6 @@ import { ChatWhatsApp, type PropsChatWhatsApp } from "@/remotion/feniax/ChatWhat
 import { calcularLinea } from "@/remotion/feniax/linea";
 import { FPS, PANTALLA, type TemaChat } from "@/remotion/feniax/tema";
 import type { ChatDemo } from "@/lib/chat-demo";
-import { MarcoTelefono } from "./MarcoTelefono";
 
 /**
  * El <Player> de Remotion con la demo de WhatsApp adentro. Este archivo es el
@@ -31,21 +30,29 @@ type Props = {
   activo: boolean;
   reducido: boolean;
   onTermina?: () => void;
+  /** Avisa cuando entra o sale lo que quedo registrado en el CRM. */
+  onAviso?: (visible: boolean) => void;
   /** Cambia cuando cambia la conversacion (otro giro): reinicia desde 0. */
   clave: string;
 };
 
-export default function ReproductorChat({ chat, tema, activo, reducido, onTermina, clave }: Props) {
+export default function ReproductorChat({ chat, tema, activo, reducido, onTermina, onAviso, clave }: Props) {
   const ref = useRef<PlayerRef>(null);
   const encima = useRef(false);
   const alTerminar = useRef(onTermina);
   alTerminar.current = onTermina;
+  const alAvisar = useRef(onAviso);
+  alAvisar.current = onAviso;
 
   const linea = calcularLinea(chat, FPS);
   const total = linea.total;
   // Con movimiento reducido, el cuadro quieto es el de la conversacion
   // completa con el aviso del CRM: se entiende todo sin reproducir nada.
   const cuadroQuieto = Math.max(0, linea.salida - 1);
+
+  // La primera conversacion ya va empezada: la portada no abre con un chat vacio.
+  const primera = useRef(true);
+  const empieza = linea.aparece[1] ?? 0;
 
   useEffect(() => {
     const p = ref.current;
@@ -62,6 +69,26 @@ export default function ReproductorChat({ chat, tema, activo, reducido, onTermin
     return () => p.removeEventListener("ended", alFinal);
   }, []);
 
+  // El aviso del CRM lo muestra la pagina, fuera del telefono.
+  const { aviso, salida } = linea;
+  useEffect(() => {
+    const p = ref.current;
+    if (!p || aviso === null) return;
+    let antes = false;
+    const mirar = () => {
+      const f = p.getCurrentFrame();
+      const ahora = f >= aviso && f < salida;
+      if (ahora !== antes) alAvisar.current?.(ahora);
+      antes = ahora;
+    };
+    mirar();
+    p.addEventListener("frameupdate", mirar);
+    return () => {
+      p.removeEventListener("frameupdate", mirar);
+      alAvisar.current?.(false);
+    };
+  }, [aviso, salida, clave]);
+
   // Conversacion nueva: vuelve al principio y, si corresponde, arranca.
   useEffect(() => {
     const p = ref.current;
@@ -71,7 +98,8 @@ export default function ReproductorChat({ chat, tema, activo, reducido, onTermin
       p.seekTo(cuadroQuieto);
       return;
     }
-    p.seekTo(0);
+    p.seekTo(primera.current ? empieza : 0);
+    primera.current = false;
     if (activo && !encima.current) p.play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clave]);
@@ -99,35 +127,33 @@ export default function ReproductorChat({ chat, tema, activo, reducido, onTermin
     p.play();
   }
 
-  const inputProps: PropsChatWhatsApp = { chat, tema };
+  const inputProps: PropsChatWhatsApp = { chat, tema, avisoFuera: true };
 
   return (
-    <div className="w-full" onPointerEnter={alEntrar} onPointerLeave={alSalir}>
-      <MarcoTelefono tema={tema}>
-        <Player
-          ref={ref}
-          component={ChatWhatsApp}
-          inputProps={inputProps}
-          durationInFrames={total}
-          compositionWidth={PANTALLA.ancho}
-          compositionHeight={PANTALLA.alto}
-          fps={FPS}
-          initialFrame={reducido ? cuadroQuieto : 0}
-          autoPlay={false}
-          loop={false}
-          controls={false}
-          clickToPlay={false}
-          doubleClickToFullscreen={false}
-          spaceKeyToPlayOrPause={false}
-          // Sin sonido: silenciado de entrada. Sin esto el Player espera a que el
-          // navegador habilite el audio (recien con un clic del visitante) y la
-          // animacion no arranca sola.
-          initiallyMuted
-          numberOfSharedAudioTags={0}
-          moveToBeginningWhenEnded={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
-        />
-      </MarcoTelefono>
+    <div className="absolute inset-0" onPointerEnter={alEntrar} onPointerLeave={alSalir}>
+      <Player
+        ref={ref}
+        component={ChatWhatsApp}
+        inputProps={inputProps}
+        durationInFrames={total}
+        compositionWidth={PANTALLA.ancho}
+        compositionHeight={PANTALLA.alto}
+        fps={FPS}
+        initialFrame={reducido ? cuadroQuieto : empieza}
+        autoPlay={false}
+        loop={false}
+        controls={false}
+        clickToPlay={false}
+        doubleClickToFullscreen={false}
+        spaceKeyToPlayOrPause={false}
+        // Sin sonido: silenciado de entrada. Sin esto el Player espera a que el
+        // navegador habilite el audio (recien con un clic del visitante) y la
+        // animacion no arranca sola.
+        initiallyMuted
+        numberOfSharedAudioTags={0}
+        moveToBeginningWhenEnded={false}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+      />
     </div>
   );
 }

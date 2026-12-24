@@ -63,7 +63,7 @@ donde cuentan algo.
 | Pauta Digital | El delfín ubica con su sonar a quien compra | `sonar` |
 | Asesorías | De noche, el faro marca el rumbo | `faro` |
 | Contáctanos | Amanece y el barco llega a puerto | `puerto` |
-| ChatBots y CRM | El embudo de ventas es un remolino | `Remolino.tsx` |
+| ChatBots y CRM | El embudo de ventas es un remolino | `src/volumen/embudo.ts` |
 | Página no encontrada | El capitán busca con el catalejo | `faro` |
 
 ## Piezas propias
@@ -80,7 +80,15 @@ donde cuentan algo.
   busto completo; no se recortan por los lados.
 - **El Método DOFI** (`components/metodo/`): los siete oficios en orden de
   trabajo, unidos por la ruta del barco, que termina en el faro y en Cuenca.
-- **El remolino** (`components/feniax/`): canvas 2D, cinco etapas.
+- **El celular 3D** (`src/volumen/telefono.ts`, `feniax/Telefono3D.tsx`): el cuerpo
+  de metal y los cuatro canales son WebGL; la pantalla es HTML con el mismo giro,
+  así la conversación sigue viva y nítida. Al cerrar la conversación, lo que quedó
+  en el CRM sale de la pantalla.
+- **El embudo de cristal** (`src/volumen/embudo.ts`, `feniax/Embudo3D.tsx`): un tramo
+  por etapa; las personas bajan girando, de violeta a naranja, y caen al agua. La
+  ficha de cada etapa sigue a una misma persona de ejemplo.
+- Los dos comparten la luz (`src/volumen/base.ts`) y se ven primero como foto. Si
+  se cambian, hay que rehacerla: `node herramientas/volumen/fotos.mjs [celular,embudo]`.
 - **La ola** (`components/mar/Oleaje.tsx`): separa una sección oscura de una
   clara. `sube`, `dentro` y `cuelga` dicen en qué filo se dibuja.
 - **La carta náutica** (`.carta-nautica`): cuadrícula tenue y una rosa de los

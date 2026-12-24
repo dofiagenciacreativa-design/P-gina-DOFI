@@ -3,12 +3,13 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { ChatDemo } from "@/lib/chat-demo";
-import type { TemaChat } from "@/remotion/feniax/tema";
-import { MarcoTelefono } from "./MarcoTelefono";
+import { whatsapp, type TemaChat } from "@/remotion/feniax/tema";
+import type { Trazos } from "@/volumen/medidas";
+import { Telefono3D } from "./Telefono3D";
 
 /**
- * Demo de WhatsApp en un telefono (seccion Clientes de FENIAX; la portada
- * ya no la usa: lleva el motion del CRM).
+ * Demo de WhatsApp en el telefono 3D de la portada de ChatBots/CRM. Al cerrar
+ * la conversacion, lo que quedo registrado en el CRM sale de la pantalla.
  *
  * CARGA DIFERIDA: Remotion (ReproductorChat) se descarga recien cuando el
  * telefono esta a ~400px de entrar en pantalla. Hasta entonces se ve el
@@ -27,25 +28,24 @@ export function DemoWhatsApp({
   chat,
   tema,
   clave,
+  trazos,
   onTermina,
-  ajustarAlto = false,
   className = "",
 }: {
   chat: ChatDemo;
   tema: TemaChat;
   /** Identifica la conversacion: al cambiar, la demo vuelve a empezar. */
   clave: string;
+  /** Los logos de los canales que rodean al telefono. */
+  trazos: Trazos;
   onTermina?: () => void;
-  /** Escritorio: el telefono llena el ALTO de su contenedor (que debe
-   *  tenerlo definido) y su ancho sale de su proporcion, sin pasarse del
-   *  ancho. Sin esta opcion, el telefono ocupa el ancho. */
-  ajustarAlto?: boolean;
   className?: string;
 }) {
   const raiz = useRef<HTMLDivElement>(null);
   const [cerca, setCerca] = useState(false);
   const [enVista, setEnVista] = useState(false);
   const [reducido, setReducido] = useState(false);
+  const [aviso, setAviso] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,28 +77,39 @@ export function DemoWhatsApp({
   }, []);
 
   return (
-    <figure ref={raiz} className={`relative ${ajustarAlto ? "flex flex-col" : ""} ${className}`}>
-      {/* Ajustado al alto: la caja mide el espacio libre (container-type:
-          size) y el telefono toma el mayor tamaño que entra en ella. Su alto
-          es el de la pantalla (ancho x 712/390) mas los 18 px del bisel. */}
-      <div className={ajustarAlto ? "min-h-0 flex-1 [container-type:size]" : ""}>
-        <div className={ajustarAlto ? "mx-auto w-[min(100cqw,calc((100cqh-18px)*390/712+18px))]" : ""}>
-          {cerca ? (
-            <ReproductorChat
-              chat={chat}
-              tema={tema}
-              activo={enVista}
-              reducido={reducido}
-              onTermina={onTermina}
-              clave={clave}
-            />
-          ) : (
-            <div aria-hidden="true">
-              <MarcoTelefono tema={tema} />
+    <figure ref={raiz} className={`relative ${className}`}>
+      <Telefono3D
+        fondo={whatsapp[tema].fondo}
+        trazos={trazos}
+        tarjeta={
+          chat.aviso && (
+            <div aria-hidden="true" data-fuera={aviso ? "" : undefined} className="aviso-crm">
+              <span className="aviso-crm__sello">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12.5l4.5 4.5L19 7" />
+                </svg>
+              </span>
+              <span className="min-w-0">
+                <span className="aviso-crm__marca">FENIAX CRM</span>
+                <span className="aviso-crm__titulo">{chat.aviso.titulo}</span>
+                <span className="aviso-crm__texto">{chat.aviso.texto}</span>
+              </span>
             </div>
-          )}
-        </div>
-      </div>
+          )
+        }
+      >
+        {cerca && (
+          <ReproductorChat
+            chat={chat}
+            tema={tema}
+            activo={enVista}
+            reducido={reducido}
+            onTermina={onTermina}
+            onAviso={setAviso}
+            clave={clave}
+          />
+        )}
+      </Telefono3D>
 
       <figcaption className="sr-only">
         <p>

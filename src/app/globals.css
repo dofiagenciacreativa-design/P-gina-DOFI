@@ -906,13 +906,232 @@ body {
     align-items: baseline;
   }
 }
+/* El embudo 3D (Embudo3D.tsx): la foto y, encima, el dibujo vivo. */
+.embudo3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 760 / 720;
+}
+.embudo3d > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.embudo3d > canvas {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.embudo3d[data-vivo] > canvas {
+  opacity: 1;
+}
+.embudo3d[data-vivo] > img {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.45s;
+}
 .embudo__delfin {
   position: absolute;
-  right: 0;
-  bottom: -3%;
-  width: 31%;
+  left: 1%;
+  bottom: 3%;
+  width: 25%;
   height: auto;
   filter: drop-shadow(0 18px 30px rgba(8, 3, 16, 0.6));
+}
+/* Lo que muestra el CRM en cada etapa. En computadora flota junto a su tramo,
+   unida por una línea; en el celular va debajo del embudo. */
+.embudo__fichas {
+  display: grid;
+}
+.embudo__ficha {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, #3c2050, #26132f);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 0 1px rgba(255, 255, 255, 0.07) inset, 0 26px 44px -20px rgba(6, 2, 12, 0.95);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.embudo__ficha[data-activa] {
+  opacity: 1;
+  transform: none;
+}
+.embudo__canales {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+.icono-canal {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 27%;
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 12px -6px rgba(0, 0, 0, 0.7);
+}
+.embudo__ficha-titulo {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.embudo__ficha-texto {
+  color: rgba(251, 244, 252, 0.8);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+@media (min-width: 1024px) {
+  .embudo3d {
+    left: -8%;
+  }
+  .embudo__fichas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+  .embudo__ficha {
+    --ancho: 34;
+    position: absolute;
+    top: calc(var(--y) * 1%);
+    right: 0;
+    width: calc(var(--ancho) * 1%);
+    min-height: 7.25rem;
+    align-content: center;
+    transform: translate3d(18px, -50%, 0);
+  }
+  .embudo__ficha[data-activa] {
+    transform: translate3d(0, -50%, 0);
+  }
+  /* La línea que la une con su tramo: mide el hueco que queda entre los dos. */
+  .embudo__ficha::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: max(0px, calc((100 - var(--ancho) - var(--x) + 8) / var(--ancho) * 100%));
+    height: 2px;
+    background: linear-gradient(90deg, #ff9a4d, rgba(255, 154, 77, 0.25));
+  }
+}
+
+/* El celular 3D de la portada (Telefono3D.tsx): el cuerpo es un dibujo; la
+   pantalla, HTML con el mismo giro. 100cqw es el ancho del escenario. */
+.telefono3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+}
+.telefono3d__foto,
+.telefono3d__lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.telefono3d__lienzo {
+  opacity: 0;
+}
+.telefono3d[data-vivo] > .telefono3d__lienzo {
+  opacity: 1;
+}
+.telefono3d[data-vivo] > .telefono3d__foto {
+  visibility: hidden;
+}
+.telefono3d__grupo {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.telefono3d__pantalla {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+}
+.telefono3d__isla {
+  position: absolute;
+  top: 1.3%;
+  left: 50%;
+  width: 31%;
+  height: 3.6%;
+  border-radius: 99px;
+  background: #000000;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* El brillo del vidrio: una franja de luz que se corre con el giro. */
+.telefono3d__reflejo {
+  position: absolute;
+  inset: -2% -40%;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.1) 38.4%, rgba(255, 255, 255, 0.035) 53%, transparent 53.4%, transparent 57%, rgba(255, 255, 255, 0.045) 57.4%, transparent 64%);
+  pointer-events: none;
+}
+.telefono3d__tarjeta {
+  position: absolute;
+  bottom: 9%;
+  left: 4%;
+  width: 61%;
+  pointer-events: none;
+}
+/* Lo que quedó registrado en el CRM: sale de la pantalla hacia quien mira. */
+.aviso-crm {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 2.5cqw 3cqw;
+  border-radius: 3.2cqw;
+  background: linear-gradient(160deg, #4a2560, #2a1638 70%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 5cqw 8cqw -3cqw rgba(5, 1, 10, 0.95);
+  color: #ffffff;
+  opacity: 0;
+  transform: translate3d(12%, 26%, 0) scale(0.82);
+  transition: opacity 0.3s ease, transform 0.65s cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+.aviso-crm[data-fuera] {
+  opacity: 1;
+  transform: none;
+}
+.aviso-crm__sello {
+  display: grid;
+  flex: none;
+  width: 8.4cqw;
+  height: 8.4cqw;
+  place-items: center;
+  border-radius: 2.3cqw;
+  background: linear-gradient(180deg, #ed6d19, #e5352a);
+}
+.aviso-crm__sello > svg {
+  width: 62%;
+}
+.aviso-crm__marca,
+.aviso-crm__titulo,
+.aviso-crm__texto {
+  display: block;
+  line-height: 1.25;
+}
+.aviso-crm__marca {
+  color: #ffb07a;
+  font-size: max(10px, 1.9cqw);
+  font-weight: 600;
+}
+.aviso-crm__titulo {
+  font-family: var(--font-display);
+  font-size: max(13px, 2.8cqw);
+  font-weight: 700;
+}
+.aviso-crm__texto {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: max(11.5px, 2.25cqw);
 }
 
 /* El pie: el velero cruza el horizonte y llega a Cuenca (Footer.tsx). La caja

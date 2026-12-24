@@ -1,3 +1,4 @@
+import { siFacebook, siInstagram, siTiktok, siWhatsapp } from "simple-icons";
 import { BotonCta } from "@/components/BotonCta";
 import { Anim } from "@/components/marketing/Anim";
 import { LOGOS_FENIAX } from "@/config/feniax";
@@ -6,6 +7,8 @@ import { HeroConversaciones, type ConversacionHero } from "./HeroConversaciones"
 import { IconosHerramientas } from "./IconosHerramientas";
 import { OndasFeniax } from "./OndasFeniax";
 import { Etiqueta, FotoFondo, Puntos, partirFinal } from "./piezas";
+
+const TRAZOS = { whatsapp: siWhatsapp.path, instagram: siInstagram.path, facebook: siFacebook.path, tiktok: siTiktok.path };
 
 /**
  * 1 · Portada de FENIAX (tipo teamBanner, el mismo que abre Marketing
@@ -122,7 +125,7 @@ export function FeniaxPortada({
 
         <div className="relative min-w-0 lg:col-span-6">
           <Anim animar={animar} y={24} delay={0.18} duration={0.8}>
-            <HeroConversaciones conversaciones={conversaciones} rotacion={rotacion} />
+            <HeroConversaciones conversaciones={conversaciones} rotacion={rotacion} trazos={TRAZOS} />
           </Anim>
         </div>
       </div>

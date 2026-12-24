@@ -39,6 +39,8 @@ import { FUENTE_SISTEMA, marca, sombra, whatsapp, type TemaChat } from "./tema";
 export type PropsChatWhatsApp = {
   chat: ChatDemo;
   tema: TemaChat;
+  /** El aviso del CRM lo dibuja la página, fuera del teléfono (Telefono3D). */
+  avisoFuera?: boolean;
 };
 
 const ICONOS: Record<IconoCategoria, Icon> = {
@@ -472,7 +474,7 @@ function AvisoCrm({ chat, linea }: { chat: ChatDemo; linea: LineaChat }) {
   );
 }
 
-export function ChatWhatsApp({ chat, tema }: PropsChatWhatsApp) {
+export function ChatWhatsApp({ chat, tema, avisoFuera }: PropsChatWhatsApp) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const col = whatsapp[tema];
@@ -571,7 +573,7 @@ export function ChatWhatsApp({ chat, tema }: PropsChatWhatsApp) {
         </div>
       </div>
 
-      <AvisoCrm chat={chat} linea={linea} />
+      {!avisoFuera && <AvisoCrm chat={chat} linea={linea} />}
     </AbsoluteFill>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PLANTILLAS, type ChatDemo } from "@/lib/chat-demo";
+import type { Trazos } from "@/volumen/medidas";
 import { DemoWhatsApp } from "./DemoWhatsApp";
 
 /** Una conversación de ejemplo: la de un giro (la que se carga en Sanity,
@@ -25,8 +26,10 @@ export type ConversacionHero = { clave: string; chat: ChatDemo };
 export function HeroConversaciones({
   conversaciones,
   rotacion,
+  trazos,
 }: {
   conversaciones: ConversacionHero[];
+  trazos: Trazos;
   rotacion: boolean;
 }) {
   const [activo, setActivo] = useState(0);
@@ -43,14 +46,15 @@ export function HeroConversaciones({
         aria-hidden="true"
         className="absolute left-1/2 top-1/2 -z-10 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(237,109,25,0.45)_0%,rgba(121,40,131,0.35)_45%,transparent_72%)] blur-2xl"
       />
-      {/* Por ancho, a la medida del alto útil de la pantalla: el celular es
-          9:16 (390x712 más 18 px de bisel) y no se pasa del alto del hero. */}
+      {/* El ancho del teléfono, a la medida del alto útil de la pantalla: con lo
+          que flota alrededor, no se pasa del alto del hero. */}
       <DemoWhatsApp
         chat={chat}
         tema="oscuro"
         clave={clave}
+        trazos={trazos}
         onTermina={onTermina}
-        className="mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[min(340px,calc((var(--alto-util)*0.86-18px)*390/712+18px))]"
+        className="mx-auto w-full max-w-[min(56vw,270px)] sm:max-w-[320px] lg:max-w-[min(360px,calc(var(--alto-util)*0.88*414/736))]"
       />
     </div>
   );

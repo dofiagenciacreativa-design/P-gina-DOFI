@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { figura } from "@/config/tripulacion";
 import { Oleaje } from "@/components/mar/Oleaje";
-import { Remolino } from "./Remolino";
+import { Embudo3D } from "./Embudo3D";
+import { IconoCanal, type Canal } from "./IconoCanal";
 
 /**
  * El embudo de ventas contado como un remolino (2026-12-24, pedido del
  * propietario: «El CRM también, que es el embudo de ventas, eso también»).
  *
- * A la izquierda, las cinco etapas; a la derecha, el remolino que arrastra a la
- * gente de una a otra hasta la venta. La etapa activa enciende su aro: avanza
- * sola y se queda en la que se señale con el cursor o el teclado.
+ * A la izquierda, las cinco etapas; a la derecha, el embudo de cristal por el que
+ * la gente baja girando hasta la venta (Embudo3D). La etapa activa enciende su
+ * tramo y muestra lo que se ve en el CRM en ese momento, siempre con la misma
+ * persona de ejemplo. Avanza sola y se queda en la que se señale con el cursor o
+ * el teclado.
  *
  * Va pegado a «¿Demasiados mensajes, pocas ventas?» (PaginaFeniax.tsx). Los
  * textos viven aquí: no están en el panel.
@@ -22,6 +25,15 @@ const ETAPAS = [
   { titulo: "Les responden", texto: "El asistente con IA contesta al instante y pregunta lo necesario." },
   { titulo: "Cotizan", texto: "El CRM te recuerda a quién escribir, para que nadie se enfríe." },
   { titulo: "Compran", texto: "La venta queda registrada y sabes de qué anuncio vino." },
+];
+/** Lo que muestra el CRM en cada etapa: Andrea, de ejemplo, de principio a fin.
+ *  `x`, `y`: dónde termina su tramo del embudo, en % (bordeDerecho, embudo.ts). */
+const FICHAS: { canales: Canal[]; titulo: string; texto: string; x: number; y: number }[] = [
+  { canales: ["instagram"], titulo: "Anuncio en Instagram", texto: "Andrea lo ve y toca «Enviar mensaje»", x: 78.4, y: 18.8 },
+  { canales: ["whatsapp", "instagram", "facebook", "tiktok"], titulo: "Mensaje nuevo de Andrea", texto: "«Hola, ¿qué precio tiene?»", x: 71.7, y: 31.2 },
+  { canales: ["ia"], titulo: "Asistente con IA", texto: "«¡Hola, Andrea! Te cuento los precios»", x: 65.9, y: 43 },
+  { canales: ["reloj"], titulo: "Recordatorio para hoy", texto: "Escribir a Andrea por su cotización", x: 60.8, y: 54.2 },
+  { canales: ["listo"], titulo: "Venta registrada", texto: "Andrea · Vino del anuncio en Instagram", x: 56.8, y: 65 },
 ];
 const PAUSA = 3200;
 
@@ -75,18 +87,33 @@ export function EmbudoRemolino() {
         </div>
 
         <div className="relative min-w-0 max-lg:order-first lg:col-span-7">
-          <div className="relative mx-auto aspect-[1/0.94] w-full max-w-[min(720px,calc(var(--alto-util)*1.02))]">
-            <Remolino etapa={etapa} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={figura("crm")}
-              alt=""
-              width={680}
-              height={720}
-              loading="lazy"
-              decoding="async"
-              className="embudo__delfin"
-            />
+          <div className="relative mx-auto w-full max-w-[min(760px,calc(var(--alto-util)*1.06))]">
+            <div className="relative">
+              <Embudo3D etapa={etapa} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={figura("crm")}
+                alt=""
+                width={680}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="embudo__delfin"
+              />
+            </div>
+            <div aria-hidden="true" className="embudo__fichas">
+              {FICHAS.map((f, i) => (
+                <div key={f.titulo} data-activa={etapa === i ? "" : undefined} className="embudo__ficha" style={{ "--x": f.x, "--y": f.y } as React.CSSProperties}>
+                  <span className="embudo__canales">
+                    {f.canales.map((c) => (
+                      <IconoCanal key={c} canal={c} />
+                    ))}
+                  </span>
+                  <span className="embudo__ficha-titulo">{f.titulo}</span>
+                  <span className="embudo__ficha-texto">{f.texto}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
