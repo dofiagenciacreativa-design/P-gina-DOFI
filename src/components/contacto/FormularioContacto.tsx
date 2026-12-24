@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { ArrowRight, Check, CheckCircle, LockSimple, WhatsappLogo } from "@phosphor-icons/react";
-import { clasesBoton, estiloBoton } from "@/components/BotonCta";
+import { Check, CheckCircle, LockSimple, WhatsappLogo } from "@phosphor-icons/react";
+import { ContenidoBoton, clasesBoton, estiloBoton } from "@/components/BotonCta";
 import { SERVICIOS, TEXTO_CTA, mensajeFormulario, serviciosDeUrl, type ClaveServicio } from "@/lib/cta";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -33,7 +33,7 @@ import { createWhatsAppUrl } from "@/lib/whatsapp";
 type Errores = { nombre?: string; servicios?: string; negocio?: string; ubicacion?: string; detalle?: string };
 
 const CAMPO =
-  "w-full rounded-[14px] border border-ink/12 bg-[#F7F5FB] px-4 py-3 font-sans text-base text-ink placeholder:text-ink-subtle/80 transition-[border-color,background-color,box-shadow] duration-200 hover:border-ink/25 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] focus:outline-none aria-[invalid=true]:border-accent";
+  "w-full rounded-field border border-ink/18 bg-[#F7F5FB] px-4 py-3 font-sans text-base text-ink placeholder:text-ink-subtle/80 transition-[border-color,background-color,box-shadow] duration-200 hover:border-ink/25 focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] focus:outline-none aria-[invalid=true]:border-accent";
 const ETIQUETA = "font-display text-[13.5px] font-semibold text-ink";
 const ERROR = "flex items-center gap-1.5 font-sans text-[13px] font-medium text-[#B4480A]";
 
@@ -107,8 +107,7 @@ export function FormularioContacto() {
           className={clasesBoton("normal")}
           style={estiloBoton("naranja")}
         >
-          <WhatsappLogo size={22} weight="fill" aria-hidden="true" />
-          Abrir WhatsApp
+          <ContenidoBoton icono={<WhatsappLogo size={22} weight="fill" aria-hidden="true" />}>Abrir WhatsApp</ContenidoBoton>
         </a>
       </div>
     );
@@ -189,7 +188,7 @@ export function FormularioContacto() {
                 />
                 <label
                   htmlFor={`${id}-${s.clave}`}
-                  className="flex min-h-[46px] cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/12 bg-white px-3 py-2 font-display text-[13.5px] font-semibold text-ink sm:px-4 sm:text-[14.5px] transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-brand/45 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-checked:shadow-[0_10px_22px_-12px_rgba(75,42,147,0.8)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2"
+                  className="flex min-h-[46px] cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-field border border-ink/18 bg-white px-3 py-2 font-display text-[13.5px] font-semibold text-ink sm:px-4 sm:text-[14.5px] transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-brand/45 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-checked:shadow-[0_10px_22px_-12px_rgba(75,42,147,0.8)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2"
                 >
                   <span
                     aria-hidden="true"
@@ -228,9 +227,8 @@ export function FormularioContacto() {
       </div>
 
       <div className="flex flex-col gap-3 pt-1">
-        <button type="submit" className={`${clasesBoton("normal")} w-full max-sm:px-5 max-sm:text-[15px]`} style={estiloBoton("naranja")}>
-          {TEXTO_CTA}
-          <ArrowRight size={20} weight="bold" aria-hidden="true" className="shrink-0 transition-transform duration-300 ease-out group-hover/cta:translate-x-1" />
+        <button type="submit" className={`${clasesBoton("normal")} w-full`} style={estiloBoton("naranja")}>
+          <ContenidoBoton>{TEXTO_CTA}</ContenidoBoton>
         </button>
         <p className="flex items-center justify-center gap-2 text-center font-sans text-[13px] text-ink-subtle">
           <LockSimple size={14} weight="bold" aria-hidden="true" />

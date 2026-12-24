@@ -38,7 +38,7 @@ export function TraficoPlataformas({ seccion, id, nivel }: { seccion: SeccionPla
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="group/nautico pantalla relative overflow-hidden bg-[linear-gradient(180deg,#F6F1FC_0%,#FDFBF7_100%)]"
+      className="carta-nautica group/nautico pantalla relative overflow-hidden bg-[linear-gradient(180deg,#F6F1FC_0%,#FDFBF7_100%)]"
     >
       <OrnamentoRuta ambiente="derivar" duracion={12} className="left-[8%] top-[5%] hidden h-20 w-[60%] md:block lg:h-24" />
       <OrnamentoOlas ambiente="derivar" duracion={10.5} retraso={0.8} className="inset-x-0 bottom-0 h-12 opacity-80 md:h-16 lg:h-20" />
@@ -62,7 +62,7 @@ export function TraficoPlataformas({ seccion, id, nivel }: { seccion: SeccionPla
       <div className="relative mx-auto w-full max-w-page px-5 sm:px-6 md:px-10 lg:px-12">
         <Anim animar={animar} className="max-w-[760px]">
           {subtitulo && (
-            <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-brand">{subtitulo}</p>
+            <p className="mb-4 font-display text-[15px] font-semibold text-brand md:text-[17px]">{subtitulo}</p>
           )}
           <Titulo
             id={`${id}-titulo`}
@@ -80,7 +80,7 @@ export function TraficoPlataformas({ seccion, id, nivel }: { seccion: SeccionPla
             {plataformas.map((p, i) => (
               <li key={p.key} className="min-w-0">
                 <Anim animar={animar} delay={0.06 + i * 0.07} y={20} className="h-full">
-                  <article className="relative flex h-full flex-col rounded-[28px] border border-brand/10 bg-white p-7 shadow-[0_24px_48px_-32px_rgba(26,15,61,0.45)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_32px_56px_-30px_rgba(75,42,147,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <article className="relative flex h-full flex-col rounded-card border border-brand/10 bg-white p-7 shadow-[0_24px_48px_-32px_rgba(26,15,61,0.45)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_32px_56px_-30px_rgba(75,42,147,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <span
                       aria-hidden="true"
                       className="absolute right-6 top-6 font-display text-sm font-bold tracking-[0.1em] text-brand/35"

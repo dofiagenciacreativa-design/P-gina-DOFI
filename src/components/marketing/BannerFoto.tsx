@@ -1,6 +1,8 @@
 import { getImageProps } from "next/image";
 import { FotoIntegrada, normalizarIntegracion } from "@/components/FotoIntegrada";
 import { MapPin } from "@phosphor-icons/react/dist/ssr";
+import { MarVivo } from "@/components/mar/MarVivo";
+import { Oleaje } from "@/components/mar/Oleaje";
 import { BotonCta, type TamanoBoton } from "@/components/BotonCta";
 import { Anim } from "./Anim";
 import { Parallax } from "./Parallax";
@@ -163,10 +165,14 @@ export function BannerFoto({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
+      data-portada-oscura={nivel === "h1" ? "" : undefined}
       className={`pantalla relative isolate overflow-hidden bg-abyss text-foam ${alto}`}
     >
       <div className="absolute inset-0 -z-10">
-        {derecha ? null : fondo ? (
+        {derecha ? (
+          // Detrás del equipo nada la manada de DOFI, en 3D, y sigue al cursor.
+          <MarVivo escena="manada" prioridad={prioridad} />
+        ) : fondo ? (
           animar ? (
             <Parallax className="absolute inset-0 overflow-hidden">
               <FotoCubierta imagen={fondo} imagenMovil={imagenMovil} prioridad={prioridad} />
@@ -204,6 +210,7 @@ export function BannerFoto({
               ancho={derecha.ancho}
               alto={derecha.alto}
               integracion={integracion}
+              ambiente="hondo"
               encaje="contenida"
               className="bottom-0 left-1/2 -translate-x-1/2 lg:landscape:left-auto lg:landscape:right-0 lg:landscape:translate-x-0"
               prioridad={prioridad}
@@ -214,13 +221,15 @@ export function BannerFoto({
         </div>
       )}
 
+      {nivel === "h1" && <Oleaje color="#FDFBF7" modo="dentro" />}
+
       <div
         className={`relative mx-auto flex w-full max-w-page flex-1 items-end px-5 sm:px-6 md:flex-none md:items-center md:px-10 lg:px-12 ${a.caja}`}
       >
         <div className={`flex max-w-[720px] flex-col ${a.texto}`}>
           {subtitulo && (
             <Anim animar={animar} y={12} duration={0.6}>
-              <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-sm text-foam/90 backdrop-blur-sm">
+              <p className="mb-[clamp(0.75rem,2svh,1.1rem)] flex w-fit items-center gap-2 font-display text-[15px] font-semibold text-foam/90 md:text-[17px]">
                 {esEquipo && <MapPin size={15} weight="fill" aria-hidden="true" className="text-accent-lift" />}
                 {subtitulo}
               </p>

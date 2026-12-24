@@ -61,6 +61,8 @@ export type HeroContent = {
   /** URL ya con ?w=.. — null si el Studio todavia no tiene imagen cargada. */
   imagen: string | null;
   imagenAlt: string;
+  /** Que va detras del texto: el mar 3D (lo normal) o la foto principal. */
+  fondo: "mar" | "foto";
   /** Coordenadas 0-1 del hotspot de Sanity, para object-position en el
    *  cliente (ver Hero.tsx). null si no hay imagen o no hay hotspot. */
   hotspot: { x: number; y: number } | null;
@@ -178,6 +180,11 @@ export type SeccionContenido = {
    *  sola imagen. Con escena, la mitad es la escena y la otra mitad la foto
    *  de primer plano. */
   escena: ClaveEscena | null;
+  /** Cómo se ve un banner con escena: «mar» (lo normal, 2026-12-24: todos
+   *  comparten un mismo mar) o «clasico» (la escena dibujada y la foto). */
+  estilo: "mar" | "clasico";
+  /** Frase bajo el título en el estilo «mar» (vacía = la de config/banners.ts). */
+  apoyo: string;
   /** El texto de la escena, linea por linea (vacio = el que trae de fabrica). */
   lineas: string[];
   /** La foto de primer plano, editable en el Studio (null = la de fabrica). */
@@ -222,6 +229,7 @@ export type HeroRaw = {
 export type HeroDocRaw = {
   imagen: string | null;
   imagenAlt: string | null;
+  fondo?: string | null;
   hotspot: { x: number; y: number } | null;
 } | null;
 
@@ -248,6 +256,8 @@ export type SeccionContenidoRaw = {
   ancho: number | null;
   alto: number | null;
   escena: string | null;
+  estilo?: string | null;
+  apoyo?: string | null;
   lineas: (string | null)[] | null;
   foto: { url: string | null; ancho: number | null; alto: number | null; hotspot: { x: number; y: number } | null } | null;
   ajusteFoto: string | null;
@@ -332,6 +342,7 @@ export const HERO_FALLBACK: HeroContent = {
   mensaje: "Convertimos atención en Ventas Inteligentes",
   imagen: null,
   imagenAlt: "",
+  fondo: "mar",
   hotspot: null,
   // CTA actualizados en "Corrección Hero final" (spec §16-19). El principal
   // sigue yendo a /contactanos (ruta real, ya existia); el secundario pasa
@@ -402,6 +413,8 @@ const SECCIONES_CONTENIDO_FALLBACK: SeccionContenido[] = [1, 2, 3, 4].map((n) =>
   alto: null,
   cta: null,
   escena: null,
+  estilo: "mar" as const,
+  apoyo: "",
   lineas: [],
   foto: null,
   ajusteFoto: "cubrir",
@@ -501,10 +514,11 @@ const ICONOS_VALIDOS = new Set<IconoCapacidad>([
 function normalizarHero(raw: HeroRaw, heroDoc: HeroDocRaw): HeroContent {
   const imagen = heroDoc?.imagen ?? null;
   const imagenAlt = heroDoc?.imagenAlt ?? "";
+  const fondo = heroDoc?.fondo === "foto" ? "foto" : "mar";
   const hotspot = imagen && heroDoc?.hotspot ? heroDoc.hotspot : null;
 
   if (!raw || !raw.titulo) {
-    return { ...HERO_FALLBACK, imagen, imagenAlt, hotspot };
+    return { ...HERO_FALLBACK, imagen, imagenAlt, fondo, hotspot };
   }
   return {
     titulo: raw.titulo,
@@ -512,6 +526,7 @@ function normalizarHero(raw: HeroRaw, heroDoc: HeroDocRaw): HeroContent {
     mensaje: raw.mensaje ?? HERO_FALLBACK.mensaje,
     imagen,
     imagenAlt,
+    fondo,
     hotspot,
     ctaPrincipalTexto: raw.ctaPrincipalTexto ?? HERO_FALLBACK.ctaPrincipalTexto,
     ctaPrincipalEnlace: raw.ctaPrincipalEnlace ?? HERO_FALLBACK.ctaPrincipalEnlace,
@@ -570,6 +585,8 @@ function normalizarSeccionesContenido(raw: SeccionContenidoRaw[] | null): Seccio
         alto: typeof s.alto === "number" && s.alto > 0 ? s.alto : null,
         cta: normalizarCtaBanner(s),
         escena,
+        estilo: s.estilo === "clasico" ? "clasico" : "mar",
+        apoyo: s.apoyo?.trim() ?? "",
         lineas: (s.lineas ?? []).map((l) => (typeof l === "string" ? l.trim() : "")).filter(Boolean),
         foto: escena ? normalizarFoto(s.foto) : null,
         ajusteFoto: s.ajusteFoto === "completa" ? "completa" : "cubrir",

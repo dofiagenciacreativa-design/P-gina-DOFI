@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "motion/react";
 import { Trazo } from "./Trazo";
 
 /**
@@ -13,8 +14,9 @@ import { Trazo } from "./Trazo";
  *     entrar (Trazo).
  *  2. La rosa de los vientos, quieta: aro con marcas cada 5°, puntos
  *     cardinales en español (N, E, S, O) y la estrella de 8 puntas.
- *  3. La aguja: gira UNA vez al entrar y se asienta apuntando al noreste.
- *     Nada gira de forma permanente.
+ *  3. La aguja: al entrar busca el rumbo y se asienta al noreste. Con raton,
+ *     despues señala al cursor mientras recorre la seccion (2026-12-24) y al
+ *     salir vuelve a su rumbo. Nada gira de forma permanente.
  *
  * Decorativa (aria-hidden): el mensaje lo dan el titulo y los textos.
  */
@@ -44,6 +46,52 @@ function Aguja() {
       <polygon points="200,342 209,200 191,200" fill="rgba(255,255,255,0.32)" />
       <circle cx="200" cy="200" r="5" fill="#FF9440" />
     </>
+  );
+}
+
+/** El angulo equivalente a `grados` mas cercano a `desde`: la aguja nunca da
+ *  la vuelta larga. */
+function masCerca(grados: number, desde: number) {
+  return desde + ((((grados - desde) % 360) + 540) % 360) - 180;
+}
+
+/** La aguja con inercia de aguja de verdad: se pasa un poco y vuelve. */
+function AgujaViva() {
+  const lienzo = useRef<HTMLDivElement>(null);
+  const seVe = useInView(lienzo, { once: true, amount: 0.4 });
+  const rumbo = useMotionValue(-70);
+  const giro = useSpring(rumbo, { stiffness: 55, damping: 9, mass: 1 });
+
+  useEffect(() => {
+    const el = lienzo.current;
+    if (!el || !seVe) return;
+    rumbo.set(RUMBO_FINAL);
+    const seccion = el.closest("section");
+    const conRaton = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!seccion || !conRaton.matches) return;
+    const seguir = (e: PointerEvent) => {
+      const c = el.getBoundingClientRect();
+      const dx = e.clientX - (c.left + c.width / 2);
+      const dy = e.clientY - (c.top + c.height / 2);
+      if (Math.hypot(dx, dy) < 24) return; // encima del eje no hay rumbo
+      rumbo.set(masCerca((Math.atan2(dy, dx) * 180) / Math.PI + 90, rumbo.get()));
+    };
+    const volver = () => rumbo.set(masCerca(RUMBO_FINAL, rumbo.get()));
+    seccion.addEventListener("pointermove", seguir, { passive: true });
+    seccion.addEventListener("pointerleave", volver);
+    return () => {
+      seccion.removeEventListener("pointermove", seguir);
+      seccion.removeEventListener("pointerleave", volver);
+    };
+  }, [seVe, rumbo]);
+
+  // La caja se mide quieta; lo que gira es el dibujo de adentro.
+  return (
+    <div ref={lienzo} className="absolute inset-0">
+      <motion.svg data-aguja="true" viewBox="0 0 400 400" className="h-full w-full" style={{ rotate: giro }}>
+        <Aguja />
+      </motion.svg>
+    </div>
   );
 }
 
@@ -121,17 +169,7 @@ export function Brujula({ animar, className }: { animar: boolean; className?: st
       </svg>
 
       {animar ? (
-        <motion.svg
-          data-aguja="true"
-          viewBox="0 0 400 400"
-          className="absolute inset-0 h-full w-full"
-          initial={{ rotate: -70 }}
-          whileInView={{ rotate: RUMBO_FINAL }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <Aguja />
-        </motion.svg>
+        <AgujaViva />
       ) : (
         <svg
           viewBox="0 0 400 400"

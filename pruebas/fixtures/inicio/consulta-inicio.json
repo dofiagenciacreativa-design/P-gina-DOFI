@@ -34,7 +34,9 @@
         "lineas": [
           "Redes Sociales que",
           "SÍ VENDEN"
-        ]
+        ],
+        "estilo": null,
+        "apoyo": null
       },
       {
         "ajusteFoto": "cubrir",
@@ -69,7 +71,9 @@
         "lineas": [
           "PAUTA INTELIGENTE =",
           "VENTAS INTELIGENTES"
-        ]
+        ],
+        "estilo": null,
+        "apoyo": null
       },
       {
         "ajusteFoto": "cubrir",
@@ -106,7 +110,9 @@
           "RESPUESTAS RÁPIDAS",
           "hay",
           "CLIENTES FELICES"
-        ]
+        ],
+        "estilo": null,
+        "apoyo": null
       },
       {
         "ajusteFoto": "cubrir",
@@ -144,7 +150,9 @@
         "lineas": [
           "RESCATANDO",
           "EMPRENDEDORES"
-        ]
+        ],
+        "estilo": null,
+        "apoyo": null
       }
     ]
   },
@@ -154,7 +162,8 @@
       "y": 0.3417058217247689
     },
     "imagen": "https://cdn.sanity.io/images/59r5krzd/production/b4761da415407363181c1b7389ad9810c2895ec1-1676x939.png?w=2400&auto=format",
-    "imagenAlt": "TEXTO DE PRUEBA"
+    "imagenAlt": "TEXTO DE PRUEBA",
+    "fondo": null
   },
   "pagina": {
     "capacidades": null,

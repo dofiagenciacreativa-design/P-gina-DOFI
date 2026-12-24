@@ -1,6 +1,7 @@
 import { BotonCta } from "@/components/BotonCta";
 import { Anim } from "@/components/marketing/Anim";
-import { AtmosferaMar } from "@/components/marketing/AtmosferaMar";
+import { MarVivo } from "@/components/mar/MarVivo";
+import { Oleaje } from "@/components/mar/Oleaje";
 import { FotoFondo } from "@/components/marketing/FotoFondo";
 import { parrafosDe } from "@/components/marketing/PiezaGrafica";
 import type { SeccionEquipo } from "@/lib/marketing-digital";
@@ -41,7 +42,7 @@ export function TraficoPortada({ seccion, id, nivel }: { seccion: SeccionEquipo;
   const parrafos = parrafosDe(descripcion);
 
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className="pantalla relative isolate overflow-hidden bg-abyss text-foam">
+    <section id={id} aria-labelledby={`${id}-titulo`} data-portada-oscura={nivel === "h1" ? "" : undefined} className="pantalla relative isolate overflow-hidden bg-abyss text-foam">
       <div className="absolute inset-0 -z-10">
         {imagen ? (
           <>
@@ -49,9 +50,15 @@ export function TraficoPortada({ seccion, id, nivel }: { seccion: SeccionEquipo;
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-abyss/85 via-abyss/55 to-abyss/20" />
           </>
         ) : (
-          <AtmosferaMar variante="equipo" />
+          <>
+            {/* El delfín ubica con su sonar, como la pauta ubica a quien compra. */}
+            <MarVivo escena="sonar" prioridad={nivel === "h1"} />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,10,38,0.7)_0%,rgba(18,10,38,0.35)_45%,transparent_70%)]" />
+          </>
         )}
       </div>
+
+      {nivel === "h1" && <Oleaje color="#FDFBF7" modo="dentro" />}
 
       <div
         className={`relative mx-auto grid w-full max-w-page grid-cols-1 items-center gap-14 px-5 sm:px-6 md:px-10 lg:gap-8 lg:px-12 ${
@@ -61,7 +68,7 @@ export function TraficoPortada({ seccion, id, nivel }: { seccion: SeccionEquipo;
         <div className={`min-w-0 ${imagen ? "max-w-[720px]" : "lg:col-span-7"}`}>
           {subtitulo && (
             <Anim animar={animar} y={12} duration={0.6}>
-              <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-sm text-foam/90 backdrop-blur-sm">
+              <p className="mb-[clamp(0.75rem,2svh,1.1rem)] flex w-fit items-center gap-2 font-display text-[15px] font-semibold text-foam/90 md:text-[17px]">
                 {subtitulo}
               </p>
             </Anim>

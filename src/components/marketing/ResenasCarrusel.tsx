@@ -59,7 +59,7 @@ function Estrellas({ n }: { n: number }) {
 function Tarjeta({ r, repeticion }: { r: Resena; repeticion: boolean }) {
   const metadato = [r.empresa, r.fecha].filter(Boolean).join(" · ");
   return (
-    <article className="relative flex h-full flex-col rounded-[24px] border border-brand/10 bg-white p-6 shadow-[0_22px_44px_-28px_rgba(26,15,61,0.4)] md:p-7">
+    <article className="relative flex h-full flex-col rounded-card border border-brand/10 bg-white p-6 shadow-[0_22px_44px_-28px_rgba(26,15,61,0.4)] md:p-7">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute right-6 top-3 font-display text-7xl font-extrabold leading-none text-brand/8"

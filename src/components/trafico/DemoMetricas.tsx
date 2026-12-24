@@ -103,7 +103,7 @@ export function DemoMetricas({
           ) : (
             <div
               aria-hidden="true"
-              className="w-full rounded-[28px] bg-[linear-gradient(165deg,#241553_0%,#1A0F3D_46%,#120A26_100%)] shadow-[0_32px_64px_-30px_rgba(26,15,61,0.65)]"
+              className="w-full rounded-card bg-[linear-gradient(165deg,#241553_0%,#1A0F3D_46%,#120A26_100%)] shadow-[0_32px_64px_-30px_rgba(26,15,61,0.65)]"
               style={{ aspectRatio: `${PANEL.ancho} / ${PANEL.alto}` }}
             />
           )}

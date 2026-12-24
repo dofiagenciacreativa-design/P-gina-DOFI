@@ -5,6 +5,7 @@ import { company } from "@/config/company";
 import { site } from "@/config/site";
 import { PAGINAS, metadatosDePagina } from "@/config/seo";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
+import { DescansoFueraDePantalla } from "@/components/DescansoFueraDePantalla";
 import { DatosEstructurados } from "@/components/seo/DatosEstructurados";
 import { datosDelNegocio, datosDelSitio } from "@/lib/datos-estructurados";
 import "./globals.css";
@@ -29,6 +30,25 @@ const sora = localFont({
   variable: "--font-sora",
   display: "swap",
   weight: "300 800",
+  // Desde el rediseño «El viaje» (2026-12-24) los titulos van en Archivo
+  // ancha (rotulo, abajo). Sora queda para las escenas Remotion que se
+  // dibujan en vivo: el navegador la baja solo si alguna la pinta.
+  preload: false,
+});
+
+/**
+ * LA LETRA DE LOS TITULOS (2026-12-24): Archivo en su ancho extendido, como
+ * los rotulos pintados en el casco de un barco. Es la misma familia de
+ * archivo-variable, recortada a lo que usa la web: ancho 100-125, peso
+ * 500-900 y los caracteres del español (herramientas/letra/recorta.py).
+ * El ancho lo fija globals.css (--font-display--font-variation-settings).
+ */
+const rotulo = localFont({
+  src: "./fonts/rotulo-dofi.woff2",
+  variable: "--font-rotulo",
+  display: "swap",
+  weight: "500 900",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
 /**
@@ -92,7 +112,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-EC" className={`${sora.variable} ${GeistSans.variable} ${archivo.variable}`}>
+    <html lang="es-EC" className={`${rotulo.variable} ${GeistSans.variable} ${sora.variable} ${archivo.variable}`}>
       <body>
         {/* La ficha del negocio y del sitio para buscadores (no se ve). */}
         <DatosEstructurados datos={[datosDelNegocio(), datosDelSitio()]} />
@@ -130,6 +150,7 @@ export default function RootLayout({
         <div className="grain-layer" aria-hidden="true" />
         {children}
         <BotonWhatsApp />
+        <DescansoFueraDePantalla />
       </body>
     </html>
   );

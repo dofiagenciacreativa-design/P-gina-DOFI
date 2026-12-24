@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
-  "w-full rounded-[12px] border border-brand-lift/40 bg-surface/70 px-4 py-3 font-sans text-base text-foam placeholder:text-fog focus:border-accent focus:outline-none";
+  "w-full rounded-card border border-brand-lift/40 bg-surface/70 px-4 py-3 font-sans text-base text-foam placeholder:text-fog focus:border-accent focus:outline-none";
 
 /**
  * titulo/textoBoton/enlace llegan como props (con valores por defecto) en

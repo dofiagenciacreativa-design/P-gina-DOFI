@@ -1,5 +1,6 @@
 import type { Doc } from "@/lib/contenido/tipos";
 import { CAPACIDADES_FALLBACK } from "@/lib/inicio";
+import { APOYO_BANNER } from "@/config/banners";
 import { TEXTO_CTA, textoCta } from "@/lib/cta";
 import { escribir, nuevaClave } from "@/panel/motor/rutas";
 import type { Bloque, Campo, Opcion, SeccionPanel } from "./tipos";
@@ -84,7 +85,7 @@ function portada(): SeccionPanel {
     apareceEn: "Inicio · arriba de todo",
     vista: "hero",
     ayuda:
-      "Es lo primero que se ve al entrar: el título grande, la frase de venta y dos botones, sobre la foto principal. La última palabra del título se pinta con el degradado naranja.",
+      "Es lo primero que se ve al entrar: el título grande, la frase de venta y dos botones, sobre el mar de DOFI en 3D (o sobre una foto, si lo prefieres). La última palabra del título va en naranja.",
     bloques: [
       {
         titulo: "TEXTO",
@@ -115,10 +116,21 @@ function portada(): SeccionPanel {
         ],
       },
       {
-        titulo: "FOTO PRINCIPAL",
+        titulo: "FONDO",
         documento: "hero",
         ruta: [],
         campos: [
+          {
+            clase: "opcion",
+            nombre: "fondo",
+            titulo: "Qué va detrás del texto",
+            forma: "botones",
+            opciones: [
+              { valor: "mar", titulo: "El mar en 3D" },
+              { valor: "foto", titulo: "La foto" },
+            ],
+            ayuda: "Si no eliges nada, se ve el mar en 3D. La foto de abajo solo aparece con «La foto».",
+          },
           { clase: "imagen", nombre: "heroImage", titulo: "Foto" },
           {
             clase: "texto",
@@ -195,66 +207,104 @@ function banners(docs: Record<string, Doc>): SeccionPanel[] {
     const hibrido = Boolean(escena) && escena !== "imagen";
     const nombre = NOMBRE_ESCENA[escena] ?? "Imagen";
 
+    // Estilo «mar» (lo normal desde el 2026-12-24) o «clasico»: cambian los
+    // campos que sirven de algo.
+    const enElMar = hibrido && b.estilo !== "clasico";
+
     const bloques: Bloque[] = [];
     if (hibrido) {
       bloques.push({
-        titulo: "TEXTO DE LA ESCENA",
+        titulo: "ESTILO",
+        documento: "banners",
+        ruta,
+        campos: [
+          {
+            clase: "opcion",
+            nombre: "estilo",
+            titulo: "Cómo se ve",
+            forma: "botones",
+            opciones: [
+              { valor: "mar", titulo: "En el mar" },
+              { valor: "clasico", titulo: "Clásico" },
+            ],
+            ayuda: "Si no eliges nada, «En el mar»: comparte el fondo con los demás banners. «Clásico» es el diseño anterior, con su propio color y su foto.",
+          },
+        ],
+      });
+      bloques.push({
+        titulo: enElMar ? "TEXTOS" : "TEXTO DE LA ESCENA",
         documento: "banners",
         ruta,
         campos: [
           {
             clase: "lineas",
             nombre: "lineas",
-            titulo: "Texto de la escena",
+            titulo: enElMar ? "Título" : "Texto de la escena",
             maxLineas: 4,
             maxPorLinea: 22,
-            ayuda: "Un renglón por cada línea del título (hasta 4). Vacío: el texto de fábrica.",
+            ayuda: enElMar
+              ? "Un renglón por cada línea; el último va en naranja. Aunque lo escribas en mayúsculas, se muestra como una frase. Vacío: el texto de fábrica."
+              : "Un renglón por cada línea del título (hasta 4). Vacío: el texto de fábrica.",
           },
+          ...(enElMar
+            ? [
+                {
+                  clase: "texto",
+                  nombre: "apoyo",
+                  titulo: "Frase de apoyo",
+                  max: 80,
+                  ayuda: `Va debajo del título. Vacía: «${APOYO_BANNER[escena as keyof typeof APOYO_BANNER] ?? ""}»`,
+                } satisfies Campo,
+              ]
+            : []),
         ],
       });
     }
-    bloques.push(
-      {
-        titulo: "BOTÓN",
-        documento: "banners",
-        ruta,
-        nota: "Si el texto o el enlace quedan vacíos, el banner se muestra sin botón.",
-        campos: [
-          {
-            clase: "texto",
-            nombre: "ctaTexto",
-            titulo: "Texto del botón",
-            max: 32,
-            ayuda:
-              textoCta(TEXTO_CTA, `inicio:${escena}`) !== TEXTO_CTA
-                ? `Cuanto más corto, mejor. Si dejas «${TEXTO_CTA}», la web muestra en este banner «${textoCta(TEXTO_CTA, `inicio:${escena}`)}»; cualquier otro texto se muestra tal cual.`
-                : "Cuanto más corto, mejor.",
-          },
-          { clase: "enlace", nombre: "ctaEnlace", titulo: "A dónde lleva", ayuda: AYUDA_ENLACE },
-          { clase: "opcion", nombre: "ctaColor", titulo: "Color", opciones: COLORES_BOTON, forma: "botones", ayuda: "El que no se pierda con el fondo del banner." },
-        ],
-      },
-      { titulo: "POSICIÓN DEL BOTÓN EN COMPUTADORA", documento: "banners", ruta, campos: camposPosicion("ctaPosicionDesktop") },
-      { titulo: "POSICIÓN DEL BOTÓN EN CELULAR", documento: "banners", ruta, campos: camposPosicion("ctaPosicionMobile") },
-      {
-        titulo: "IMAGEN",
-        documento: "banners",
-        ruta,
-        campos: [
-          hibrido
-            ? { clase: "imagen", nombre: "fotoPrimerPlano", titulo: "Foto de primer plano" }
-            : { clase: "imagen", nombre: "backgroundImage", titulo: "Imagen del banner" },
-          {
-            clase: "texto",
-            nombre: "backgroundImageAlt",
-            titulo: "Descripción del banner",
-            obligatorio: true,
-            max: 120,
-            ayuda: "Qué dice y qué muestra el banner. Es lo único que leen los buscadores.",
-          },
-        ],
-      }
-    );
+    bloques.push({
+      titulo: "BOTÓN",
+      documento: "banners",
+      ruta,
+      nota: "Si el texto o el enlace quedan vacíos, el banner se muestra sin botón.",
+      campos: [
+        {
+          clase: "texto",
+          nombre: "ctaTexto",
+          titulo: "Texto del botón",
+          max: 32,
+          ayuda:
+            textoCta(TEXTO_CTA, `inicio:${escena}`) !== TEXTO_CTA
+              ? `Cuanto más corto, mejor. Si dejas «${TEXTO_CTA}», la web muestra en este banner «${textoCta(TEXTO_CTA, `inicio:${escena}`)}»; cualquier otro texto se muestra tal cual.`
+              : "Cuanto más corto, mejor.",
+        },
+        { clase: "enlace", nombre: "ctaEnlace", titulo: "A dónde lleva", ayuda: AYUDA_ENLACE },
+        { clase: "opcion", nombre: "ctaColor", titulo: "Color", opciones: COLORES_BOTON, forma: "botones", ayuda: "El que no se pierda con el fondo del banner." },
+      ],
+    });
+    // En el mar, el botón va siempre bajo el título y la figura es fija.
+    if (!enElMar) {
+      bloques.push(
+        { titulo: "POSICIÓN DEL BOTÓN EN COMPUTADORA", documento: "banners", ruta, campos: camposPosicion("ctaPosicionDesktop") },
+        { titulo: "POSICIÓN DEL BOTÓN EN CELULAR", documento: "banners", ruta, campos: camposPosicion("ctaPosicionMobile") },
+        {
+          titulo: "IMAGEN",
+          documento: "banners",
+          ruta,
+          campos: [
+            hibrido
+              ? { clase: "imagen", nombre: "fotoPrimerPlano", titulo: "Foto de primer plano" }
+              : { clase: "imagen", nombre: "backgroundImage", titulo: "Imagen del banner" },
+            {
+              clase: "texto",
+              nombre: "backgroundImageAlt",
+              titulo: "Descripción del banner",
+              obligatorio: true,
+              max: 120,
+              ayuda: "Qué dice y qué muestra el banner. Es lo único que leen los buscadores.",
+            },
+          ],
+        }
+      );
+    }
 
     return {
       clave: `banner-${clave}`,
@@ -262,10 +312,12 @@ function banners(docs: Record<string, Doc>): SeccionPanel[] {
       icono: "banner",
       apareceEn: `Inicio · banner ${i + 1} de ${lista.length}, bajo las tarjetas`,
       vista: `banner:${clave}`,
-      ayuda: hibrido
+      ayuda: enElMar
+        ? "Un tramo del viaje: el título, una frase y el botón de un lado y, del otro, su figura. Comparte el mar con los banners de al lado."
+        : hibrido
         ? "Una franja a todo el ancho: de un lado una escena animada con su título, del otro una foto, y un botón encima. El botón se puede mover para que no tape nada."
         : "Una imagen a todo el ancho con un botón encima. El botón se puede mover para que no tape nada.",
-      aviso: hibrido
+      aviso: hibrido && !enElMar
         ? "Este banner se ve como un video grabado. Si cambias el texto de la escena, se dibuja animado en vivo (se ve igual, pero carga un poco más lento) hasta que se vuelva a grabar el video."
         : undefined,
       bloques,

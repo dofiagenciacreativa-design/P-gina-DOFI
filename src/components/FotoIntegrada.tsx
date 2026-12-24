@@ -23,6 +23,13 @@ import { getImageProps } from "next/image";
  *  - «escenario»: luz + un aro de luz de marca detrás, como un escenario.
  *  - «ninguno»:   la foto tal cual (como estaba).
  *
+ * AMBIENTE (2026-12-24): con el mar vivo detrás, la luz de una foto de estudio
+ * se notaba más. `ambiente` le da el color de su escena: «noche» (Asesorías,
+ * junto al faro) baja la luz y apaga los colores que gritan (el chaleco
+ * fosforescente, los blancos); «hondo» (Marketing, bajo el agua) la entibia
+ * menos y la lleva al violeta. La piel sigue siendo piel. Solo con «luz» y
+ * «escenario».
+ *
  * La caja de este componente mide EXACTAMENTE lo que mide la foto: así el
  * fundido cae en el borde real de la foto y no en un hueco vacío. Por eso
  * necesita saber la proporción (ancho/alto) y la caja donde se apoya debe
@@ -53,12 +60,21 @@ export function normalizarIntegracion(valor: unknown): IntegracionFoto {
   return { tratamiento, intensidad: Math.min(100, Math.max(0, Math.round(n))) };
 }
 
+/** Cuánto color conserva, con qué tinte y cuánto violeta entra en las sombras. */
+const AMBIENTES = {
+  estudio: { color: 1, tinte: [1, 0.95, 1.06], sombra: [0, 0, 0.012] },
+  noche: { color: 0.68, tinte: [0.84, 0.72, 0.96], sombra: [0.02, 0, 0.075] },
+  hondo: { color: 0.82, tinte: [0.93, 0.86, 1.04], sombra: [0.03, 0.005, 0.085] },
+} as const;
+
 type Props = {
   src: string;
   alt: string;
   ancho: number;
   alto: number;
   integracion: IntegracionFoto;
+  /** La luz de la escena que tiene detrás. */
+  ambiente?: keyof typeof AMBIENTES;
   /**
    * Cómo se ubica dentro de su caja:
    *  - "contenida": la caja padre es un contenedor de tamaño fijo
@@ -84,6 +100,7 @@ export function FotoIntegrada({
   ancho,
   alto,
   integracion,
+  ambiente = "estudio",
   encaje,
   prioridad = false,
   sizes = "100vw",
@@ -135,12 +152,15 @@ export function FotoIntegrada({
   //    naranja del derecho (luces de relieve sobre el borde del recorte).
   const conLuz = tratamiento === "luz" || tratamiento === "escenario";
   const oscuro = 1 - 0.1 * k;
-  const matriz = [
-    [1.0 * oscuro, 0, 0.03, 0, 0],
-    [0, 0.95 * oscuro, 0, 0, 0],
-    [0.04, 0, 1.06 * oscuro, 0, 0.012],
-    [0, 0, 0, 1, 0],
-  ]
+  const { color, tinte, sombra } = AMBIENTES[ambiente];
+  const gris = [0.299, 0.587, 0.114];
+  // Cada canal: lo suyo más un poco de gris (menos color), con el tinte encima.
+  const canal = (c: 0 | 1 | 2) => [
+    ...gris.map((g, i) => ((i === c ? color : 0) + (1 - color) * g) * tinte[c] * oscuro),
+    0,
+    sombra[c],
+  ];
+  const matriz = [canal(0), canal(1), canal(2), [0, 0, 0, 1, 0]]
     .map((f) => f.map((v) => v.toFixed(3)).join(" "))
     .join(" ");
   const filtroLuz = `url(#${idUnico}-luz) drop-shadow(0 0 ${(10 + 14 * k).toFixed(0)}px rgba(138,91,255,${(0.22 + 0.22 * k).toFixed(2)}))`;

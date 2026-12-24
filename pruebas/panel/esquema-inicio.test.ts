@@ -25,8 +25,37 @@ test("los campos apuntan a datos reales", () => {
   expect(leer(docs[texto.documento], [...texto.ruta, "titulo"])).toBe("Ventas Inteligentes");
   const boton = banner1.bloques.find((b) => b.titulo === "BOTÓN")!;
   expect(leer(docs[boton.documento], [...boton.ruta, "ctaTexto"])).toBe("Quiero Mejorar mis Ventas");
-  const pos = banner1.bloques.find((b) => b.titulo.includes("COMPUTADORA"))!;
-  expect(leer(docs[pos.documento], [...pos.ruta, "ctaPosicionDesktop.horizontal"])).toBe("izquierda");
+});
+
+/** Los documentos de prueba con el primer banner en el estilo «clásico». */
+const conClasico = {
+  ...docs,
+  banners: {
+    ...docs.banners,
+    seccionesContenido: (docs.banners.seccionesContenido as object[]).map((b, i) => (i === 0 ? { ...b, estilo: "clasico" } : b)),
+  },
+} as Record<string, Doc>;
+
+test("un banner en el mar pide su frase y no la posición del botón ni la foto", () => {
+  const banner = seccionesInicio(docs)[2];
+  expect(banner.bloques.map((b) => b.titulo)).toEqual(["ESTILO", "TEXTOS", "BOTÓN"]);
+  expect(banner.bloques[1].campos.map((c) => "nombre" in c && c.nombre)).toEqual(["lineas", "apoyo"]);
+  expect(banner.aviso).toBeUndefined();
+});
+
+test("un banner clásico conserva todos sus campos de siempre", () => {
+  const banner = seccionesInicio(conClasico)[2];
+  expect(banner.bloques.map((b) => b.titulo)).toEqual([
+    "ESTILO",
+    "TEXTO DE LA ESCENA",
+    "BOTÓN",
+    "POSICIÓN DEL BOTÓN EN COMPUTADORA",
+    "POSICIÓN DEL BOTÓN EN CELULAR",
+    "IMAGEN",
+  ]);
+  const pos = banner.bloques.find((b) => b.titulo.includes("COMPUTADORA"))!;
+  expect(leer(conClasico[pos.documento], [...pos.ruta, "ctaPosicionDesktop.horizontal"])).toBe("izquierda");
+  expect(banner.aviso).toContain("video grabado");
 });
 
 test("sin tarjetas guardadas, ofrece copiar las 5 de fábrica", () => {

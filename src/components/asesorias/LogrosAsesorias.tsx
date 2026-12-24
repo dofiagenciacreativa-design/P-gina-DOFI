@@ -178,7 +178,7 @@ export function LogrosAsesorias({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="group/nautico pantalla relative isolate overflow-hidden bg-[linear-gradient(180deg,#FDFBF7_0%,#F4EFFB_100%)]"
+      className="carta-nautica group/nautico pantalla relative isolate overflow-hidden bg-[linear-gradient(180deg,#FDFBF7_0%,#F4EFFB_100%)]"
     >
       <OrnamentoRuta ambiente="derivar" duracion={12} retraso={1} className="left-[38%] top-[8%] hidden h-20 w-[50%] lg:block" />
       <OrnamentoIcono
@@ -212,7 +212,7 @@ export function LogrosAsesorias({
         {/* ---------- Título ---------- */}
         <Anim animar={animar} className="min-w-0 lg:col-start-2 lg:row-start-2">
           {subtitulo && (
-            <p className="mb-3 flex items-center gap-3 font-display text-[12.5px] font-bold uppercase tracking-[0.2em] text-brand">
+            <p className="mb-3 flex items-center gap-3 font-display text-[15px] font-semibold text-brand md:text-[17px]">
               <span aria-hidden="true" className="h-[3px] w-8 rounded-full bg-accent" />
               {subtitulo}
             </p>
@@ -245,8 +245,8 @@ export function LogrosAsesorias({
               aria-hidden="true"
               className="absolute -left-10 -top-10 h-44 w-44 rounded-full bg-accent/15 blur-3xl"
             />
-            <span aria-hidden="true" className="absolute inset-0 left-6 top-6 rounded-[28px] border-2 border-accent/70" />
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[26px] bg-[linear-gradient(160deg,#3A2280_0%,#1A0F3D_100%)] shadow-[0_40px_70px_-36px_rgba(26,15,61,0.65)] lg:h-[min(calc(var(--alto-util)-2.25rem),40rem,47vw)] lg:w-auto">
+            <span aria-hidden="true" className="absolute inset-0 left-6 top-6 rounded-card border-2 border-accent/70" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card bg-[linear-gradient(160deg,#3A2280_0%,#1A0F3D_100%)] shadow-[0_40px_70px_-36px_rgba(26,15,61,0.65)] lg:h-[min(calc(var(--alto-util)-2.25rem),40rem,47vw)] lg:w-auto">
               <FotoLogro logro={conFoto} alt={conFoto?.foto?.alt ?? ""} />
               <span
                 aria-hidden="true"
@@ -269,7 +269,7 @@ export function LogrosAsesorias({
                   initial={reducido ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, ease: CURVA, delay: 0.3 }}
-                  className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-sans text-[13px] font-semibold text-brand shadow-[0_10px_24px_-12px_rgba(18,10,38,0.6)]"
+                  className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-field bg-white px-3.5 py-1.5 font-sans text-[13px] font-semibold text-brand shadow-[0_10px_24px_-12px_rgba(18,10,38,0.6)]"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {actual.etiqueta}

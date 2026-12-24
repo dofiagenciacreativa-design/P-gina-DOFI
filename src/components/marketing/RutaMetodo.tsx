@@ -24,6 +24,7 @@ import {
   UsersThree,
 } from "@phosphor-icons/react";
 import type { PasoMetodo } from "@/lib/marketing-digital";
+import { Velero } from "@/components/mar/Dibujos";
 import { useRecorridoVivo } from "./useRecorridoVivo";
 
 /**
@@ -60,7 +61,8 @@ import { useRecorridoVivo } from "./useRecorridoVivo";
  * ICONOS por posicion, segun el brief: exploracion, ruta, lanzamiento,
  * navegacion, resultados; y ventas para el destino.
  *
- * RECORRIDO VIVO (`vivo`, hoy solo el Metodo de FENIAX): despues de la
+ * RECORRIDO VIVO (`vivo`): en FENIAX viaja un punto de luz; en DOFI, desde el
+ * 2026-12-24, un velero que va de puerto en puerto. Despues de la
  * entrada, un punto luminoso viaja de parada en parada. Cada parada se
  * enciende cuando el punto llega (sube, brilla, su titulo toma el color de
  * marca y su icono hace una microanimacion propia: la lupa busca, el enchufe
@@ -180,6 +182,7 @@ export function RutaMetodo({
   const relleno = useRef<HTMLDivElement>(null);
   const tramos = useRef<(HTMLElement | null)[]>([]);
   const corre = vivo && animar && n > 1;
+  const esFeniax = iconos === "feniax";
   const { activo } = useRecorridoVivo({
     habilitado: corre,
     n,
@@ -260,9 +263,15 @@ export function RutaMetodo({
           <span
             ref={orbe}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-20 -ml-[10px] -mt-[10px] h-5 w-5 rounded-full bg-gradient-to-br from-brand-lift to-accent ring-4 ring-white"
+            className={`pointer-events-none absolute left-0 top-0 z-20 ${
+              esFeniax
+                ? "-ml-[10px] -mt-[10px] h-5 w-5 rounded-full bg-gradient-to-br from-brand-lift to-accent ring-4 ring-white"
+                : "-ml-[21px] -mt-[31px] w-[42px] text-brand"
+            }`}
             style={{ opacity: 0 }}
-          />
+          >
+            {!esFeniax && <Velero className="block h-auto w-full" />}
+          </span>
         </>
       )}
 
@@ -303,7 +312,7 @@ export function RutaMetodo({
                 ref={(el) => {
                   nodos.current[i] = el;
                 }}
-                className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-brand/15 bg-white text-brand shadow-[0_12px_30px_-14px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] transition-[scale,border-color] duration-500 group-data-[activo=true]/p:scale-110 group-data-[activo=true]/p:border-accent"
+                className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-card border border-brand/15 bg-white text-brand shadow-[0_12px_30px_-14px_color-mix(in_srgb,var(--color-brand)_50%,transparent)] transition-[scale,border-color] duration-500 group-data-[activo=true]/p:scale-110 group-data-[activo=true]/p:border-accent"
               >
                 {corre && activo === i && <Pulso />}
                 <motion.span
@@ -313,7 +322,7 @@ export function RutaMetodo({
                 >
                   <Icono size={26} weight="duotone" aria-hidden="true" />
                 </motion.span>
-                <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 font-display text-[11px] font-bold text-fg-on-accent">
+                <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-field bg-accent px-1.5 font-display text-[11px] font-bold text-fg-on-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </span>
@@ -342,7 +351,11 @@ export function RutaMetodo({
               ref={(el) => {
                 nodos.current[n - 1] = el;
               }}
-              className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand via-brand-lift to-accent text-white shadow-[0_0_0_6px_rgba(244,123,32,0.14),0_20px_44px_-14px_rgba(244,123,32,0.65)] transition-[scale,box-shadow] duration-500 group-data-[activo=true]/p:scale-110 group-data-[activo=true]/p:shadow-[0_0_0_10px_rgba(244,123,32,0.2),0_24px_50px_-12px_rgba(244,123,32,0.8)] xl:h-[88px] xl:w-[88px]"
+              className={`relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-card transition-[scale,box-shadow] duration-500 group-data-[activo=true]/p:scale-110 xl:h-[88px] xl:w-[88px] ${
+                esFeniax
+                  ? "bg-gradient-to-br from-brand via-brand-lift to-accent text-white shadow-[0_0_0_6px_rgba(244,123,32,0.14),0_20px_44px_-14px_rgba(244,123,32,0.65)] group-data-[activo=true]/p:shadow-[0_0_0_10px_rgba(244,123,32,0.2),0_24px_50px_-12px_rgba(244,123,32,0.8)]"
+                  : "bg-accent text-fg-on-accent shadow-[0_18px_36px_-18px_rgba(18,10,38,0.6)]"
+              }`}
             >
               {corre && activo === n - 1 && <Pulso />}
               <motion.span
@@ -353,7 +366,7 @@ export function RutaMetodo({
                 <IconoDestino size={34} weight="fill" aria-hidden="true" />
               </motion.span>
             </span>
-            <p className={`text-balance bg-gradient-to-r from-brand via-brand-lift to-accent bg-clip-text font-display text-2xl font-extrabold leading-tight tracking-[-0.01em] text-transparent xl:mt-5 ${denso ? "xl:text-[1.2rem]" : "xl:text-[1.6rem]"}`}>
+            <p className={`text-balance font-display text-2xl font-extrabold leading-tight tracking-[-0.01em] xl:mt-5 ${esFeniax ? "bg-gradient-to-r from-brand via-brand-lift to-accent bg-clip-text text-transparent" : "text-brand"} ${denso ? "xl:text-[1.2rem]" : "xl:text-[1.6rem]"}`}>
               {destino}
             </p>
           </motion.li>
@@ -368,7 +381,7 @@ function Pulso() {
   return (
     <motion.span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
+      className="pointer-events-none absolute inset-0 rounded-card border-2 border-accent"
       initial={{ scale: 1, opacity: 0.8 }}
       animate={{ scale: 1.8, opacity: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}

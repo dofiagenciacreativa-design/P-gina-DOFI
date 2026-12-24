@@ -176,7 +176,7 @@ export function TresCelulares({ seccion, id, nivel }: { seccion: SeccionCelulare
 
       <div className="relative mx-auto w-full max-w-page px-5 sm:px-6 md:px-10 lg:px-12">
         <Anim animar={animar} className="mx-auto max-w-[720px] text-center">
-          {subtitulo && <p className="mb-3 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-brand">{subtitulo}</p>}
+          {subtitulo && <p className="mb-4 font-display text-[15px] font-semibold text-brand md:text-[17px]">{subtitulo}</p>}
           <Titulo id={`${id}-titulo`} className="text-balance font-display text-titulo font-extrabold text-brand">
             {titulo}
           </Titulo>

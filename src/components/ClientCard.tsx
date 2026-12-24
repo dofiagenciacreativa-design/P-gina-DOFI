@@ -21,7 +21,7 @@ export function ClientCard({
       href={`/clientes/${client.slug}`}
       aria-hidden={clone || undefined}
       tabIndex={clone ? -1 : undefined}
-      className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-brand-lift/25 bg-deep/40 transition-colors duration-500 hover:border-accent/50"
+      className="group flex h-full flex-col overflow-hidden rounded-card border border-brand-lift/25 bg-deep/40 transition-colors duration-500 hover:border-accent/50"
     >
       <div className="relative aspect-[9/16] overflow-hidden">
         <Image
@@ -35,7 +35,7 @@ export function ClientCard({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent"
         />
-        <span className="absolute left-4 top-4 rounded-full border border-foam/20 bg-abyss/50 px-3 py-1 font-sans text-[11px] text-foam backdrop-blur-md">
+        <span className="absolute left-4 top-4 rounded-field border border-foam/20 bg-abyss/50 px-3 py-1 font-sans text-[11px] text-foam backdrop-blur-md">
           {client.sector}
         </span>
       </div>
@@ -59,7 +59,7 @@ export function ClientCard({
           {client.services.slice(0, 3).map((s) => (
             <li
               key={s}
-              className="rounded-full border border-brand-lift/30 px-2.5 py-1 font-sans text-[11px] text-fog"
+              className="rounded-field border border-brand-lift/30 px-2.5 py-1 font-sans text-[11px] text-fog"
             >
               {s}
             </li>

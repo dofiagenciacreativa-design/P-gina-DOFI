@@ -153,7 +153,7 @@ function ToolCell({ tool }: { tool: Tool }) {
   return (
     <article
       style={{ "--brand": tool.color } as React.CSSProperties}
-      className="tool-cell group flex h-full min-h-[13rem] flex-col justify-between gap-10 rounded-[20px] border border-brand/15 bg-canvas-raised p-7 shadow-[0_1px_2px_rgba(26,15,61,0.06)] transition-colors duration-500 hover:border-[color:var(--brand)]/60"
+      className="tool-cell group flex h-full min-h-[13rem] flex-col justify-between gap-10 rounded-card border border-brand/15 bg-canvas-raised p-7 shadow-[0_1px_2px_rgba(26,15,61,0.06)] transition-colors duration-500 hover:border-[color:var(--brand)]/60"
     >
       <div
         className={`flex items-center ${hasGraphic ? "justify-between" : "justify-end"}`}
@@ -165,7 +165,7 @@ function ToolCell({ tool }: { tool: Tool }) {
           // practicamente invisibles (verificado: blanco sobre --color-
           // canvas-raised). Un chip oscuro propio los mantiene legibles sin
           // tocar el archivo (spec §24: adaptar, no reemplazar el asset).
-          <span className="inline-flex items-center justify-center rounded-[14px] bg-ink px-3 py-2.5">
+          <span className="inline-flex items-center justify-center rounded-card bg-ink px-3 py-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={propio}

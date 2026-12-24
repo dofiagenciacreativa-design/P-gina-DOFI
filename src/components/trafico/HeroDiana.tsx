@@ -467,8 +467,8 @@ export function HeroDiana({ iconos, className = "" }: { iconos: Record<ClavePlat
 
         <div ref={capa}>
         {/* Te escribieron */}
-        <div className="absolute left-0 top-0 rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-lift">Te escribieron</p>
+        <div className="absolute left-0 top-0 rounded-card border border-white/15 bg-white/[0.07] px-4 py-3 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md">
+          <p className="font-display text-[13px] font-semibold text-accent-lift">Te escribieron</p>
           <p className="origin-left font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-foam sm:text-[2.6rem]">
             <span ref={cifra}>0</span>
           </p>
@@ -476,7 +476,7 @@ export function HeroDiana({ iconos, className = "" }: { iconos: Record<ClavePlat
         </div>
 
         {/* El público */}
-        <div className="absolute right-0 top-0 flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 font-sans text-xs text-foam/90 backdrop-blur-md">
+        <div className="absolute right-0 top-0 flex items-center gap-2 rounded-field border border-white/15 bg-white/[0.07] px-3 py-1.5 font-sans text-xs text-foam/90 backdrop-blur-md">
           <UsersThree size={16} weight="fill" className="text-mist" />
           Público <b className="font-display tabular-nums">120 mil</b>
         </div>
@@ -496,7 +496,7 @@ export function HeroDiana({ iconos, className = "" }: { iconos: Record<ClavePlat
                   } as React.CSSProperties
                 }
               >
-                <div className="diana-aviso-entra flex h-full items-center gap-3 rounded-2xl border border-white/15 bg-[rgba(36,22,78,0.72)] px-3 shadow-[0_18px_36px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md">
+                <div className="diana-aviso-entra flex h-full items-center gap-3 rounded-card border border-white/15 bg-[rgba(36,22,78,0.72)] px-3 shadow-[0_18px_36px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md">
                   <span
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/25"
                     style={{ background: `#${ic.hex}` }}
@@ -511,7 +511,7 @@ export function HeroDiana({ iconos, className = "" }: { iconos: Record<ClavePlat
                     </span>
                     <span className="block truncate font-sans text-[13px] leading-snug text-foam/80">{aviso.texto}</span>
                   </span>
-                  <span className={`shrink-0 rounded-full border px-2 py-0.5 font-sans text-[11px] font-semibold ${COLOR_TIPO[aviso.tipo]}`}>
+                  <span className={`shrink-0 rounded-field border px-2 py-0.5 font-sans text-[11px] font-semibold ${COLOR_TIPO[aviso.tipo]}`}>
                     {aviso.tipo}
                   </span>
                 </div>

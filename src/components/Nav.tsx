@@ -13,6 +13,7 @@ import {
   TiktokLogo,
 } from "@phosphor-icons/react";
 import { Wordmark } from "./Wordmark";
+import { Velero } from "./mar/Dibujos";
 import { headerSocialLinks, type HeaderSocialKey } from "@/config/company";
 import { NAV_LINKS as LINKS } from "@/config/navegacion";
 import { RUTA_FORMULARIO } from "@/lib/cta";
@@ -22,8 +23,7 @@ import { RUTA_FORMULARIO } from "@/lib/cta";
  * (/contactanos), el mismo destino que el boton flotante de WhatsApp. Se
  * llama como la pagina a la que lleva, «Contáctanos», y no «Quiero mejorar
  * mis ventas»: ese texto es el de los botones de conversion del contenido
- * (src/lib/cta.ts) y no entra en la barra. Naranja: el unico color de
- * accion del sitio (DESIGN.md, «The One Accent Rule»).
+ * (src/lib/cta.ts) y no entra en la barra.
  */
 function BotonContacto({ activo, compacto = false }: { activo: boolean; compacto?: boolean }) {
   return (
@@ -31,8 +31,8 @@ function BotonContacto({ activo, compacto = false }: { activo: boolean; compacto
       href={RUTA_FORMULARIO}
       aria-current={activo ? "page" : undefined}
       className={[
-        "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent font-display font-semibold text-fg-on-accent shadow-[0_8px_20px_-12px_rgba(244,123,32,0.85)] transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-lift active:scale-[0.98]",
-        compacto ? "h-10 px-4 text-[13.5px]" : "h-10 px-5 text-[14px]",
+        "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] bg-accent font-display font-bold text-fg-on-accent transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-lift active:scale-[0.98]",
+        compacto ? "h-11 px-3.5 text-[13.5px]" : "h-11 px-5 text-[14.5px]",
       ].join(" ")}
     >
       Contáctanos
@@ -49,85 +49,26 @@ function BotonContacto({ activo, compacto = false }: { activo: boolean; compacto
 /**
  * Header DOFI.
  *
- * REDISEÑO DEL 2026-11-23 (revision de diseño y conversion, tanda 2;
- * audit/REVISION-DISENO-2026-11-23.md, punto 2):
- *   - Logo a la IZQUIERDA, enlaces al centro y, a la derecha, las redes
- *     (mas discretas) y un boton naranja «Contáctanos» siempre visible.
- *     Antes: redes a la izquierda, logo centrado y SIN boton de contacto
- *     (pedido de la «Corrección del Header V2»). Con el logo centrado no
- *     entraban los enlaces + el boton ni siquiera a 1440 px.
- *   - Enlaces de 13 a 14-15 px y con nombres que entiende un dueño de
- *     negocio (src/config/navegacion.ts).
- *   - En el telefono, el boton «Contáctanos» tambien va en la barra, al
- *     lado del menu.
- *   - Se conservan: lienzo claro, redes siempre visibles (Facebook,
- *     Instagram, TikTok), subrayado del enlace activo, panel movil.
- * El historial de abajo describe la version anterior.
+ * Logo a la izquierda, enlaces al centro y, a la derecha, las redes y el boton
+ * naranja «Contáctanos» (distribucion aprobada el 2026-11-23). En el telefono,
+ * logo, «Contáctanos» y menu.
  *
- * Header DOFI — arquitectura de 3 zonas sobre lienzo blanco, inspirada en
- * Converzzo (Sprint "Header nuevo + lienzo blanco global"; corregido en
- * "Corrección del Header V2").
+ * DESDE EL 2026-12-24 («El viaje»):
+ *   - Sobre una portada oscura (la seccion que lleva `data-portada-oscura`) la
+ *     barra es transparente, con el logo y los textos claros: el mar llega
+ *     hasta el borde de la pantalla. Al bajar, o al abrir el menu, pasa a la
+ *     barra clara. Lo decide el CSS (.nav-dofi, con :has) y no una lista de
+ *     paginas, asi que tambien funciona en la vista previa del panel.
+ *   - En el borde de abajo navega un velero que avanza con la lectura y llega
+ *     a puerto al final de la pagina (.nav-travesia, animacion ligada al
+ *     scroll, sin JavaScript; donde no existe, no se ve).
  *
- * Se toma de la referencia SOLO la composición: redes a la izquierda, logo
- * centrado de verdad en el viewport, navegación a la derecha — sobre un
- * lienzo blanco cálido. Nada de la identidad de Converzzo (color, tipo,
- * iconografía) se copia; ver el reporte del sprint para el detalle.
+ * REDES: `headerSocialLinks` (src/config/company.ts), solo Facebook, Instagram
+ * y TikTok. Si a una le falta su URL se ve igual, pero sin enlace: nunca una
+ * URL inventada.
  *
- * SIN CTA (V2, spec §2)
- * -----------------------------------------------------------------
- * "Empecemos" se elimina por completo de la barra, en desktop Y en mobile —
- * no se reemplaza por otro botón ni se reubica dentro del header. El sitio
- * sigue teniendo el CTA en el propio contenido de cada página (Hero,
- * secciones de cierre); el header ya no lo repite.
- *
- * CENTRADO REAL DEL LOGO (spec §9, §41 — tolerancia ±4px)
- * -----------------------------------------------------------------
- * `grid-template-columns: 1fr auto 1fr` dentro de un contenedor de ancho
- * simétrico (`mx-auto max-w-page` con el mismo padding lateral que el resto
- * del sitio): las dos columnas `1fr` reparten el espacio sobrante en partes
- * MATEMÁTICAMENTE iguales sin importar cuánto contenido tenga cada una, así
- * que la columna `auto` del centro queda exactamente en el centro del
- * contenedor — y ese contenedor, al ser `mx-auto`, está a su vez centrado en
- * el viewport. El resultado es 0px de diferencia, no una aproximación. Esto
- * es intencional: si hoy la zona izquierda está vacía (cero redes
- * configuradas, ver abajo) el centrado del logo no se mueve ni un pixel
- * cuando aparezcan.
- *
- * REDES — SIEMPRE VISIBLES, FACEBOOK / INSTAGRAM / TIKTOK (spec "Corrección
- * exacta del bloque social del Header", §2, §12, §35)
- * -----------------------------------------------------------------
- * `headerSocialLinks` de `src/config/company.ts` — mismo origen de datos
- * que el pie (`socialLinks`, con LinkedIn incluido) pero una lista
- * INDEPENDIENTE, recortada a propósito a estas 3 redes. A diferencia de la
- * version anterior de este componente: el bloque ya NO se vacia
- * condicionalmente cuando falta la URL real. Hoy ninguna de las 3 tiene
- * `NEXT_PUBLIC_FACEBOOK_URL` / `_INSTAGRAM_URL` / `_TIKTOK_URL` configurada
- * (confirmado tambien contra el Worker de Cloudflare en produccion — ningun
- * env var esta cargado ahi todavia), asi que las 3 se pintan igual de
- * visibles pero SIN href (ver RedesSociales() mas abajo): nunca se finge
- * una URL. Es el BLOCKER real de este sprint — queda documentado en
- * audit/header-social-exact/RESULTADOS.md. El dia que se configure una
- * variable, ese icono se vuelve un link real solo, sin tocar este archivo.
- *
- * FONDO — VIDRIO CLARO INTEGRADO, NO CÁPSULA (spec §15-17, §36-37)
- * -----------------------------------------------------------------
- * El Nav anterior era un panel flotante con margen superior y radio propio
- * (una "cápsula"). Este Header ocupa el ancho completo del viewport, pegado
- * al borde superior, sin margen ni radio — más integrado con el layout
- * general, tal como pide el brief. Dos estados de opacidad/blur según
- * scroll (misma lógica de umbral que ya existía), nunca una barra oscura.
- *
- * ESTADO ACTIVO — TEXTO + SUBRAYADO, NO CÁPSULA GRANDE (spec §13)
- * -----------------------------------------------------------------
- * Se conserva la técnica de layout compartido de Framer Motion (`layoutId`)
- * del Nav anterior — ya aprobada, sin rebote, sin overshoot — pero aplicada
- * a una barra de 2px bajo el texto en vez de a un fondo tipo píldora. El
- * hover NUNCA mueve esta barra: es un cambio de color CSS puro y sutil
- * (morado apagado -> morado brillante), sin la barra. NO usa el naranja de
- * acento como color de TEXTO en hover: DOFI-DESIGN-SYSTEM-V1.md §5.2 ya
- * midio que --color-accent sobre superficie clara da 2,42:1 — reprueba
- * AA (4,5:1) por mucho. brand-lift sobre --color-canvas mide ~5,8:1 (formula
- * WCAG), pasa con margen real.
+ * El subrayado del enlace activo usa layoutId de motion, sin rebote. El naranja
+ * no va como color de TEXTO sobre la barra clara (2,42:1, reprueba AA).
  */
 
 /**
@@ -158,7 +99,7 @@ const UMBRAL_SOLIDO = 32;
  *  como acento puntual en otras piezas, no como color de hover de estos 3
  *  botones). 300ms, cubic-bezier(0.16, 1, 0.3, 1) (spec §15). */
 const CLASE_BOTON_SOCIAL =
-  "flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-brand/8 hover:text-brand";
+  "flex h-10 w-10 items-center justify-center rounded-[4px] text-[var(--nav-tenue)] transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[var(--nav-velo)] hover:text-[var(--nav-fuerte)]";
 
 function RedesSociales({ className }: { className?: string }) {
   // Los 3 items SIEMPRE se pintan — headerSocialLinks ya no filtra por URL
@@ -223,10 +164,19 @@ export function Nav() {
 
   // --- Fondo mas solido al bajar -----------------------------------------
   useEffect(() => {
-    const alScroll = () => setSolido(window.scrollY > UMBRAL_SOLIDO);
-    alScroll();
-    window.addEventListener("scroll", alScroll, { passive: true });
-    return () => window.removeEventListener("scroll", alScroll);
+    // Una marca invisible al principio de la página: cuando sale de la vista, la
+    // barra se aclara. Leer window.scrollY en cada movimiento obligaba al
+    // navegador a recalcular la página entera al bajar.
+    const marca = document.createElement("div");
+    marca.setAttribute("aria-hidden", "true");
+    marca.style.cssText = `position:absolute;top:0;left:0;width:1px;height:${UMBRAL_SOLIDO}px;pointer-events:none`;
+    document.body.append(marca);
+    const ojo = new IntersectionObserver(([e]) => setSolido(!e.isIntersecting));
+    ojo.observe(marca);
+    return () => {
+      ojo.disconnect();
+      marca.remove();
+    };
   }, []);
 
   // --- Escape cierra y devuelve el foco a la hamburguesa ----------------
@@ -286,51 +236,16 @@ export function Nav() {
   }, []);
 
   return (
-    <header
-      ref={headerRef}
-      className={[
-        "fixed inset-x-0 top-0 z-50 w-full border-b transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        abierto
-          ? "border-brand/14 bg-canvas/97 backdrop-blur-xl"
-          : solido
-            ? "border-brand/14 bg-canvas/97 backdrop-blur-md"
-            : "border-brand/8 bg-canvas/85 backdrop-blur-sm",
-      ].join(" ")}
-    >
+    <header ref={headerRef} data-solido={solido || abierto ? "" : undefined} className="nav-dofi fixed inset-x-0 top-0 z-50 w-full">
+      <span aria-hidden="true" className="nav-travesia">
+        <Velero className="nav-travesia__velero" />
+      </span>
       <div className="mx-auto max-w-page px-5 sm:px-6 md:px-10 lg:px-12 xl:px-14">
-        {/* ---------- Barra desktop: 3 zonas, logo centrado real ----------
-            El logo NO es un tercer hijo de grid compitiendo por espacio con
-            las otras dos zonas: eso fue justo el bug que midio Puppeteer
-            (con `1fr auto 1fr`, un `1fr` con contenido real fuerza al otro
-            `1fr` -vacio hoy, sin redes configuradas- a encogerse, y el
-            centro deja de coincidir con el centro real del header). El logo
-            va posicionado en absoluto sobre el centro EXACTO de este
-            contenedor (`left-1/2 -translate-x-1/2`), fuera del flujo, asi
-            que redes/nav nunca pueden empujarlo — se mide en 0px de
-            diferencia sin importar cuanto contenido tenga cada lado.
-
-            BREAKPOINT (V2): al quitar el CTA "Empecemos" de esta barra
-            (spec §2) sobra espacio real que antes no habia — medido con
-            Puppeteer, la version de 3 zonas ahora entra limpia tambien a
-            1024px, asi que el punto de quiebre vuelve a `lg` (coincide con
-            el §26 del brief, que vuelve a listar 1024 en "test desktop"). */}
-        <div className="relative hidden h-16 items-center gap-6 lg:flex lg:h-[68px]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            {/* Difuminado sutil DOFI: morado detras del logo, naranja muy
-                tenue hacia el boton de contacto. Nunca un fondo oscuro. */}
-            <div className="absolute -left-10 top-1/2 h-40 w-72 -translate-y-1/2 rounded-full bg-brand/10 blur-3xl" />
-            <div className="absolute -right-10 top-1/2 h-28 w-56 -translate-y-1/2 rounded-full bg-accent/8 blur-3xl" />
-          </div>
-
-          <Link
-            href="/"
-            aria-label="DOFI Agencia Creativa, inicio"
-            className="relative shrink-0 rounded-lg"
-          >
+        {/* ---------- Barra de computadora ---------- */}
+        <div className="relative hidden items-center gap-6 lg:flex lg:h-[68px]">
+          <Link href="/" aria-label="DOFI Agencia Creativa, inicio" className="nav-logo relative shrink-0 rounded-[4px]">
             <Wordmark size="nav" tone="light" />
+            <Wordmark size="nav" tone="dark" />
           </Link>
 
           <nav
@@ -347,16 +262,14 @@ export function Nav() {
                       aria-current={esActivo ? "page" : undefined}
                       className={[
                         "relative inline-flex h-10 items-center whitespace-nowrap px-2 font-sans text-[14px] font-medium transition-colors duration-200 xl:px-2.5 xl:text-[15px]",
-                        esActivo
-                          ? "text-brand"
-                          : "text-ink/75 hover:text-brand-lift",
+                        esActivo ? "text-[var(--nav-fuerte)]" : "text-[var(--nav-texto)] hover:text-[var(--nav-fuerte)]",
                       ].join(" ")}
                     >
                       {l.label}
                       {esActivo && (
                         <motion.span
                           layoutId="nav-active-underline"
-                          className="absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-brand xl:inset-x-2.5"
+                          className="absolute inset-x-2 -bottom-0.5 h-[2px] bg-accent xl:inset-x-2.5"
                           transition={
                             reduce
                               ? { duration: 0 }
@@ -377,16 +290,15 @@ export function Nav() {
           </div>
         </div>
 
-        {/* ---------- Barra tablet/mobile: logo izquierda, hamburguesa derecha ----------
-            Activa hasta 1023px inclusive (lg:hidden). Sin CTA (spec §17):
-            "[ LOGO DOFI ] ... [ ☰ ]" — nada mas en la barra cerrada. */}
+        {/* ---------- Barra de tablet y telefono ---------- */}
         <div className="flex h-16 items-center justify-between lg:hidden">
           <Link
             href="/"
             aria-label="DOFI Agencia Creativa, inicio"
-            className="shrink-0 rounded-lg"
+            className="nav-logo relative shrink-0 rounded-[4px]"
           >
             <Wordmark size="sm" tone="light" />
+            <Wordmark size="sm" tone="dark" />
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -398,7 +310,7 @@ export function Nav() {
               aria-expanded={abierto}
               aria-controls="menu-principal"
               aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/25 text-ink transition-colors duration-200 hover:border-brand/45"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[var(--nav-linea)] text-[var(--nav-fuerte)] transition-colors duration-200"
             >
               {abierto ? (
                 <X size={22} weight="bold" aria-hidden="true" />
@@ -450,9 +362,6 @@ export function Nav() {
                   </ul>
                 </nav>
 
-                {/* Redes al final del panel, con etiqueta "Síguenos" (spec
-                    §18). Mismo componente que la barra desktop — 3 botones
-                    siempre visibles, ver RedesSociales(). */}
                 <div className="mt-6 border-t border-brand/10 pt-6">
                   <p className="mb-4 font-display text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
                     Síguenos

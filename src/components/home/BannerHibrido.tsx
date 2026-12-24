@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { Oleaje } from "@/components/mar/Oleaje";
 import { ESCENARIO, GEOMETRIA, type ClaveEscena } from "@/remotion/home/tema";
 import { EscenaBanner } from "./EscenaBanner";
 
@@ -100,6 +101,7 @@ function encuadreMovil(foto: FotoBanner, escena: ClaveEscena) {
 }
 
 export function BannerHibrido({
+  id,
   escena,
   lineas,
   alt,
@@ -108,6 +110,7 @@ export function BannerHibrido({
   superposicion,
   ctaMovil,
 }: {
+  id: string;
   escena: ClaveEscena;
   lineas: string[];
   alt: string;
@@ -128,10 +131,9 @@ export function BannerHibrido({
   const movil = encuadreMovil(foto, escena);
 
   return (
-    <section
-      className="relative w-full overflow-hidden"
-      style={{ background: g.fondo, backgroundColor: g.borde, "--alto-banner": ALTO } as React.CSSProperties}
-    >
+    <section data-banner={id} className="relative w-full" style={{ background: g.fondo, backgroundColor: g.borde, "--alto-banner": ALTO } as React.CSSProperties}>
+      {/* El color de cada banner sube como una ola sobre la sección de arriba. */}
+      <Oleaje color={g.borde} />
       <h2 className="sr-only">{alt || textos.join(" ")}</h2>
 
       {/* Escritorio y tablet */}

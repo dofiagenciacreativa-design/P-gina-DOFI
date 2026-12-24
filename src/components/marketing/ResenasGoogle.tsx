@@ -39,7 +39,7 @@ export function ResenasGoogle({ seccion, id, nivel }: { seccion: SeccionResenas;
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="group/nautico relative overflow-hidden pantalla bg-canvas"
+      className="carta-nautica group/nautico relative overflow-hidden pantalla bg-canvas"
     >
       {/* Cierre de la pagina, con las tarjetas de reseñas como protagonistas:
           una ruta cruzando la franja superior y el oleaje cerrando abajo
@@ -88,7 +88,7 @@ export function ResenasGoogle({ seccion, id, nivel }: { seccion: SeccionResenas;
       <div className="mx-auto w-full max-w-page px-5 sm:px-6 md:px-10 lg:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Anim animar={animar} className="max-w-[720px]">
-            <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+            <p className="inline-flex items-center gap-2 font-display text-[15px] font-semibold text-ink-muted md:text-[17px]">
               <GoogleLogo size={16} weight="bold" aria-hidden="true" className="text-brand" />
               {subtitulo || "Google"}
             </p>

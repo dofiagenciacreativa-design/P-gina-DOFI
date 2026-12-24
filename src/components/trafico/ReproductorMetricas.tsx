@@ -103,7 +103,7 @@ export default function ReproductorMetricas({ datos, semilla, activo, reducido, 
       aria-hidden="true"
       onPointerEnter={alEntrar}
       onPointerLeave={alSalir}
-      className="relative w-full overflow-hidden rounded-[28px] shadow-[0_32px_64px_-30px_rgba(26,15,61,0.65)]"
+      className="relative w-full overflow-hidden rounded-card shadow-[0_32px_64px_-30px_rgba(26,15,61,0.65)]"
       style={{ aspectRatio: `${PANEL.ancho} / ${PANEL.alto}` }}
     >
       <Player

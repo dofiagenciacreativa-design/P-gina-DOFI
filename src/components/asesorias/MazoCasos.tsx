@@ -106,16 +106,16 @@ function Tarjeta({
   const IconoGiro = iconoGiro ? ICONOS[iconoGiro] : null;
   return (
     <div
-      className={`flex h-full flex-col rounded-[26px] p-6 shadow-[0_30px_60px_-34px_rgba(26,15,61,0.55)] sm:p-7 ${tema.tarjeta}`}
+      className={`flex h-full flex-col rounded-card p-6 shadow-[0_30px_60px_-34px_rgba(26,15,61,0.55)] sm:p-7 ${tema.tarjeta}`}
       style={tema.fondo}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${tema.insignia}`}>
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-field ${tema.insignia}`}>
           <Trophy size={22} weight="fill" aria-hidden="true" />
         </span>
         {caso.giro && (
           <span
-            className={`inline-flex min-w-0 items-center gap-1.5 rounded-full px-3 py-1.5 font-sans text-[12.5px] font-semibold ${tema.etiqueta}`}
+            className={`inline-flex min-w-0 items-center gap-1.5 rounded-field px-3 py-1.5 font-sans text-[12.5px] font-semibold ${tema.etiqueta}`}
           >
             {IconoGiro && <IconoGiro size={14} weight="duotone" aria-hidden="true" className="shrink-0" />}
             <span className="truncate">{caso.giro}</span>
@@ -287,7 +287,7 @@ export function MazoCasos({
 
   if (n === 0) {
     return (
-      <div className="flex min-h-[280px] items-center justify-center rounded-[26px] border border-dashed border-brand/20 bg-white/60 p-8 text-center">
+      <div className="flex min-h-[280px] items-center justify-center rounded-card border border-dashed border-brand/20 bg-white/60 p-8 text-center">
         <p className="max-w-[300px] font-sans text-[15px] text-ink-muted">Pronto verás aquí nuestros casos de éxito.</p>
       </div>
     );
@@ -322,7 +322,7 @@ export function MazoCasos({
       aria-label={etiqueta}
       tabIndex={0}
       onKeyDown={alTeclear}
-      className="rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+      className="rounded-card outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
     >
       <p className="sr-only" aria-live={anunciar ? "polite" : "off"}>
         {indice + 1} de {n}: {actual.titulo}
@@ -404,7 +404,7 @@ export function MazoCasos({
         <button
           type="button"
           onClick={() => pasar(1, 1)}
-          className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-brand px-6 py-3.5 font-display text-[15px] font-bold text-white shadow-[0_14px_30px_-16px_rgba(75,42,147,0.8)] transition-colors duration-300 hover:bg-brand-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-field bg-brand px-6 py-3.5 font-display text-[15px] font-bold text-white shadow-[0_14px_30px_-16px_rgba(75,42,147,0.8)] transition-colors duration-300 hover:bg-brand-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {textoBoton}
           <ArrowRight
@@ -421,7 +421,7 @@ export function MazoCasos({
         {pista && (
           <p
             aria-hidden="true"
-            className="hidden items-center gap-2 rounded-full bg-accent/10 px-3.5 py-2 font-sans text-[13px] font-semibold text-brand sm:inline-flex"
+            className="hidden items-center gap-2 rounded-field bg-accent/10 px-3.5 py-2 font-sans text-[13px] font-semibold text-brand sm:inline-flex"
           >
             <HandTap size={16} weight="duotone" className="text-accent" />
             {pista}

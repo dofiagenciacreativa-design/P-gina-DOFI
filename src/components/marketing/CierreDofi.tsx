@@ -1,4 +1,5 @@
 import { BotonCta, type TamanoBoton } from "@/components/BotonCta";
+import { Oleaje } from "@/components/mar/Oleaje";
 import { MarcaDeLuz } from "@/components/MarcaDeLuz";
 import { LOGOS_FENIAX } from "@/config/feniax";
 import { Anim } from "./Anim";
@@ -71,7 +72,7 @@ export function CierreDofi({
       className="relative isolate overflow-hidden bg-abyss text-foam"
     >
       <div aria-hidden="true" className={`absolute inset-0 -z-10 ${v.fondo}`} />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      <Oleaje color="#FDFBF7" modo="cuelga" />
 
       <div className="mx-auto grid w-full max-w-page grid-cols-1 items-center gap-8 px-5 py-[var(--seccion-y)] sm:px-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10 md:px-10 lg:px-12">
         {/* La marca. En el teléfono va DETRÁS del texto, grande y más tenue
@@ -94,7 +95,7 @@ export function CierreDofi({
         <div className="relative z-10 flex min-w-0 flex-col items-center text-center md:order-1 md:items-start md:text-left">
           {subtitulo && (
             <Anim animar={animar} y={12} duration={0.6}>
-              <p className="mb-5 inline-flex w-fit items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-sans text-sm text-foam/85">
+              <p className="mb-4 font-display text-[15px] font-semibold text-foam/85 md:text-[17px]">
                 {subtitulo}
               </p>
             </Anim>

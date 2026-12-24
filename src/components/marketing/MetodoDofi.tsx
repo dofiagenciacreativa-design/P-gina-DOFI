@@ -39,7 +39,7 @@ export function MetodoDofi({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="group/nautico pantalla relative overflow-hidden bg-[linear-gradient(180deg,#FDFBF7_0%,#F6F1FC_55%,#FDFBF7_100%)]"
+      className="carta-nautica group/nautico pantalla relative overflow-hidden bg-[linear-gradient(180deg,#FDFBF7_0%,#F6F1FC_55%,#FDFBF7_100%)]"
     >
       {/* El Metodo es el tramo del viaje: timon guiando desde arriba a la
           izquierda, un barco chico que se mece del otro lado, una brujula
@@ -81,7 +81,7 @@ export function MetodoDofi({
         <div className="mx-auto max-w-[820px] text-center">
           {subtitulo && (
             <Anim animar={animar} y={12}>
-              <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-brand">{subtitulo}</p>
+              <p className="mb-4 font-display text-[15px] font-semibold text-brand md:text-[17px]">{subtitulo}</p>
             </Anim>
           )}
           <Anim animar={animar} y={18} delay={0.04}>
@@ -110,7 +110,7 @@ export function MetodoDofi({
 
       {mostrarPasos && (pasos.length > 0 || destacado) && (
         <div className="mx-auto mt-[clamp(1.25rem,4svh,5rem)] w-full max-w-page px-5 sm:px-6 md:px-10 lg:px-12">
-          <RutaMetodo pasos={pasos} destino={destacado} animar={animar} iconos={iconos} />
+          <RutaMetodo pasos={pasos} destino={destacado} animar={animar} iconos={iconos} vivo />
         </div>
       )}
 

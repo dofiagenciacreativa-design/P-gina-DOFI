@@ -94,6 +94,8 @@ export function proyectarPaginaInicio(d: DocsInicio, resolver: ResolverArchivo):
     ancho: medidas(s.backgroundImage)?.ancho ?? null,
     alto: medidas(s.backgroundImage)?.alto ?? null,
     escena: v(s.escena),
+    estilo: v(s.estilo),
+    apoyo: v(s.apoyo),
     lineas: v(s.lineas),
     ajusteFoto: v(s.ajusteFoto),
     foto: objeto(s.fotoPrimerPlano, (f) => ({
@@ -142,6 +144,7 @@ export function proyectarPaginaInicio(d: DocsInicio, resolver: ResolverArchivo):
     ? {
         imagen: url(h.heroImage, "?w=2400&auto=format"),
         imagenAlt: (h.heroImageAlt as string | undefined) ?? "",
+        fondo: v(h.fondo),
         hotspot: puntoFocal(h.heroImage),
       }
     : null;

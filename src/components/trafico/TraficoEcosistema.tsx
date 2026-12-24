@@ -1,3 +1,4 @@
+import { Oleaje } from "@/components/mar/Oleaje";
 import { BotonCta } from "@/components/BotonCta";
 import { Anim } from "@/components/marketing/Anim";
 import { PiezaCompleta } from "@/components/marketing/PiezaCompleta";
@@ -34,6 +35,7 @@ export function TraficoEcosistema({ seccion, id, nivel }: { seccion: SeccionEcos
 
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className="pantalla relative isolate overflow-hidden bg-abyss text-foam max-md:pb-32">
+      <Oleaje color="#FDFBF7" modo="cuelga" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(100%_110%_at_92%_10%,#2E1B68_0%,#1A0F3D_48%,#120A26_100%)]"
@@ -45,7 +47,7 @@ export function TraficoEcosistema({ seccion, id, nivel }: { seccion: SeccionEcos
           <div className="min-w-0 lg:col-span-7">
             {subtitulo && (
               <Anim animar={animar} y={12}>
-                <p className="mb-6 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-accent-lift">{subtitulo}</p>
+                <p className="mb-4 font-display text-[15px] font-semibold text-accent-lift md:text-[17px]">{subtitulo}</p>
               </Anim>
             )}
 

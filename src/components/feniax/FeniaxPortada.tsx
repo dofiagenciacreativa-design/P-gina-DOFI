@@ -50,7 +50,7 @@ export function FeniaxPortada({
   const [inicio, final] = partirFinal(titulo, 1);
 
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className="pantalla relative isolate overflow-hidden bg-abyss text-foam">
+    <section id={id} aria-labelledby={`${id}-titulo`} data-portada-oscura={nivel === "h1" ? "" : undefined} className="pantalla relative isolate overflow-hidden bg-abyss text-foam">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         {imagen ? (
           <>

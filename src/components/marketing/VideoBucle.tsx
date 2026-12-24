@@ -62,7 +62,7 @@ export function VideoBucle({
   return (
     <div
       className={`relative ${
-        flotante ? "" : "overflow-hidden rounded-[28px] border border-white/10 bg-deep shadow-[0_40px_80px_-36px_rgba(0,0,0,0.8)]"
+        flotante ? "" : "overflow-hidden rounded-card border border-white/10 bg-deep shadow-[0_40px_80px_-36px_rgba(0,0,0,0.8)]"
       } ${className}`}
     >
       <video

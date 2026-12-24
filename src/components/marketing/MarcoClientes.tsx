@@ -60,7 +60,7 @@ export function MarcoClientes({
       aria-labelledby={`${id}-titulo`}
       // overflow-clip y no hidden: hidden convierte la sección en contenedor
       // de scroll y rompe el sticky/las mediciones de las columnas.
-      className={`group/nautico pantalla relative isolate overflow-clip ${fondo}`}
+      className={`carta-nautica group/nautico pantalla relative isolate overflow-clip ${fondo}`}
     >
       {decoracion ?? <OrnamentosClientes />}
 
@@ -71,7 +71,7 @@ export function MarcoClientes({
               (etiqueta ? (
                 etiqueta(subtitulo)
               ) : (
-                <p className="mb-3 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-brand">{subtitulo}</p>
+                <p className="mb-4 font-display text-[15px] font-semibold text-brand md:text-[17px]">{subtitulo}</p>
               ))}
             <Titulo
               id={`${id}-titulo`}

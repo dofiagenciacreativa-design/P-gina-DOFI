@@ -84,11 +84,11 @@ export default function RedesPage() {
                         href={perfil.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex min-h-[76px] items-center gap-4 rounded-[22px] border border-white/15 bg-white/[0.07] p-3 pr-5 text-left shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md transition-[background-color,border-color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lift focus-visible:ring-offset-2 focus-visible:ring-offset-abyss motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        className="group flex min-h-[76px] items-center gap-4 rounded-card border border-white/15 bg-white/[0.07] p-3 pr-5 text-left shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md transition-[background-color,border-color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lift focus-visible:ring-offset-2 focus-visible:ring-offset-abyss motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         <span
                           aria-hidden="true"
-                          className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[16px] text-white ${red.fondo}`}
+                          className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-card text-white ${red.fondo}`}
                         >
                           <red.Icono size={28} weight="bold" />
                         </span>

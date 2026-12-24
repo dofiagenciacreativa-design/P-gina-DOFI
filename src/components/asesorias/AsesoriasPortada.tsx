@@ -1,3 +1,5 @@
+import { MarVivo } from "@/components/mar/MarVivo";
+import { Oleaje } from "@/components/mar/Oleaje";
 import { BotonCta } from "@/components/BotonCta";
 import { FotoIntegrada, normalizarIntegracion } from "@/components/FotoIntegrada";
 import { Anim } from "@/components/marketing/Anim";
@@ -50,38 +52,17 @@ export function AsesoriasPortada({
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
+      data-portada-oscura={nivel === "h1" ? "" : undefined}
       // pb-0: el aire de abajo lo pone --apoyo en las dos columnas, no la sección.
       className="pantalla relative isolate overflow-hidden bg-abyss text-foam lg:pb-0"
     >
+      {/* De noche y con el mar picado, el faro: eso es rescatar un negocio. */}
+      <MarVivo escena="faro" prioridad={prioridad} className="inset-0 -z-10" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(95%_85%_at_78%_18%,#3A2280_0%,#1A0F3D_52%,#120A26_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(11,6,32,0.6)_0%,rgba(11,6,32,0.56)_58%,rgba(11,6,32,0.3)_78%,transparent_96%)] lg:bg-[radial-gradient(60%_62%_at_16%_78%,rgba(11,6,32,0.82)_0%,rgba(11,6,32,0.5)_55%,transparent_100%)]"
       />
-      <div aria-hidden="true" className="absolute -right-28 top-[18%] -z-10 h-[34rem] w-[34rem] rounded-full bg-brand-lift/30 blur-[150px]" />
-      <div aria-hidden="true" className="absolute -bottom-40 left-[38%] -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/20 blur-[150px]" />
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
-        viewBox="0 0 1440 760"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-      >
-        <defs>
-          <linearGradient id={`${id}-luz`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#9B7BFF" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#B49BFF" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#9B7BFF" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={`${id}-luz-naranja`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#FF9440" stopOpacity="0" />
-            <stop offset="0.55" stopColor="#FF9440" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#FF9440" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d="M-80 640 C 380 520, 760 330, 1520 70" stroke={`url(#${id}-luz)`} strokeWidth="1.6" />
-        <path d="M-80 700 C 420 600, 820 420, 1520 170" stroke={`url(#${id}-luz)`} strokeWidth="1" opacity="0.6" />
-        <path d="M120 760 C 560 640, 980 500, 1520 330" stroke={`url(#${id}-luz-naranja)`} strokeWidth="1.4" />
-      </svg>
+      {nivel === "h1" && <Oleaje color="#FDFBF7" modo="dentro" />}
 
       <div
         className="relative mx-auto grid w-full max-w-page flex-1 grid-cols-1 items-end gap-8 px-5 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-6 lg:px-12"
@@ -92,7 +73,7 @@ export function AsesoriasPortada({
         <div className="min-w-0 pb-4 lg:col-span-6 lg:self-end lg:pb-[var(--apoyo)]">
           {subtitulo && (
             <Anim animar={animar} y={12} duration={0.6}>
-              <p className="mb-6 inline-flex w-fit items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-sm text-foam/90 backdrop-blur-sm">
+              <p className="mb-[clamp(0.75rem,2svh,1.1rem)] flex w-fit items-center gap-2 font-display text-[15px] font-semibold text-foam/90 md:text-[17px]">
                 {subtitulo}
               </p>
             </Anim>
@@ -130,7 +111,7 @@ export function AsesoriasPortada({
 
           {descripcion && (
             <Anim animar={animar} y={14} delay={0.22} duration={0.6}>
-              <p className="mt-[clamp(1.25rem,4svh,2rem)] max-w-[520px] font-sans text-lg leading-relaxed text-foam/85 md:text-xl">
+              <p className="mt-[clamp(1.25rem,4svh,2rem)] max-w-[520px] font-sans text-lg leading-relaxed text-foam/95 md:text-xl">
                 {descripcion}
               </p>
             </Anim>
@@ -180,6 +161,7 @@ export function AsesoriasPortada({
                     ancho={foto.ancho}
                     alto={foto.alto}
                     integracion={integracion}
+                    ambiente="noche"
                     encaje="flujo"
                     prioridad={prioridad}
                     sizes="(min-width: 1024px) 50vw, 100vw"

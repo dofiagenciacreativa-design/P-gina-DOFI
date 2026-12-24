@@ -204,7 +204,7 @@ export function ClientsCarousel({ clients }: { clients: Client[] }) {
             type="button"
             onClick={prev}
             aria-label="Grupo anterior"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-lift/40 text-foam transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+            className="flex h-11 w-11 items-center justify-center rounded-field border border-brand-lift/40 text-foam transition-colors duration-300 hover:border-accent/70 hover:text-accent"
           >
             <CaretLeft size={18} weight="bold" />
           </button>
@@ -212,7 +212,7 @@ export function ClientsCarousel({ clients }: { clients: Client[] }) {
             type="button"
             onClick={next}
             aria-label="Grupo siguiente"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-lift/40 text-foam transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+            className="flex h-11 w-11 items-center justify-center rounded-field border border-brand-lift/40 text-foam transition-colors duration-300 hover:border-accent/70 hover:text-accent"
           >
             <CaretRight size={18} weight="bold" />
           </button>

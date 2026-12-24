@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { ContentBanner } from "@/components/ContentBanner";
+import { BannersInicio } from "@/components/home/BannersInicio";
+import { MetodoTravesia } from "@/components/metodo/MetodoTravesia";
 import { Footer } from "@/components/Footer";
 import { SeccionesMarketing } from "@/components/marketing/SeccionesMarketing";
 import { SeccionesTrafico } from "@/components/trafico/PaginaTrafico";
@@ -77,7 +78,9 @@ export function Lienzo() {
       return;
     }
     const indice = orden.indexOf(pieza);
-    const destino = principal.current?.children[Math.max(0, indice)] as HTMLElement | undefined;
+    // Los banners del Inicio comparten un contenedor: se buscan por su marca.
+    const banner = pieza.startsWith("banner:") ? principal.current?.querySelector(`[data-banner="${CSS.escape(pieza.slice(7))}"]`) : null;
+    const destino = banner ?? (principal.current?.children[Math.max(0, indice)] as HTMLElement | undefined);
     destino?.scrollIntoView({ block: "start" });
     // Solo al cambiar de pieza o de modo.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -142,7 +145,7 @@ export function Lienzo() {
       );
     }
     const banner = seccionesContenido.find((b) => `banner:${b.id}` === vista.vista) ?? seccionesContenido[0];
-    return <main ref={principal}>{banner ? <ContentBanner {...banner} /> : null}</main>;
+    return <main ref={principal}>{banner ? <BannersInicio banners={[banner]} /> : null}</main>;
   }
 
   return (
@@ -150,9 +153,8 @@ export function Lienzo() {
       <Nav />
       <main ref={principal}>
         {portada}
-        {seccionesContenido.map((b) => (
-          <ContentBanner key={b.id} {...b} />
-        ))}
+        <BannersInicio banners={seccionesContenido} />
+        <MetodoTravesia />
       </main>
       <Footer />
     </>

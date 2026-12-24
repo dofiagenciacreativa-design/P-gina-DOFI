@@ -110,7 +110,7 @@ function LogoGiro({ empresa, ajuste }: { empresa: EmpresaGiro; ajuste: AjusteLog
             style={medidasOriginal(empresa.logo.ancho, empresa.logo.alto)}
           />
         ) : (
-          <span className="flex h-[70%] w-[var(--logo)] items-center justify-center rounded-2xl bg-white px-3 text-center font-display text-xs font-semibold leading-tight text-ink shadow-[0_10px_24px_-18px_rgba(26,15,61,0.4)]">
+          <span className="flex h-[70%] w-[var(--logo)] items-center justify-center rounded-card bg-white px-3 text-center font-display text-xs font-semibold leading-tight text-ink shadow-[0_10px_24px_-18px_rgba(26,15,61,0.4)]">
             {empresa.nombre}
           </span>
         )}
@@ -194,7 +194,7 @@ function LogosGiro({ giro, ajuste }: { giro: GiroNegocio | null; ajuste: AjusteL
       // El borde de abajo se desvanece (lo que mide el margen interior): avisa
       // que hay mas logos al desplazar y, al final, no tapa ninguno.
       // --logo: el tamaño del telefono y, desde lg, el de escritorio.
-      className="relative h-full rounded-[32px] bg-white/55 ring-1 ring-brand/10 [--logo:var(--logo-m)] lg:overflow-y-auto lg:[--logo:var(--logo-d)] lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),transparent)]"
+      className="relative h-full rounded-card bg-white/55 ring-1 ring-brand/10 [--logo:var(--logo-m)] lg:overflow-y-auto lg:[--logo:var(--logo-d)] lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),transparent)]"
       style={tamanos}
     >
       <div className="flex min-h-[200px] items-center justify-center p-5 sm:p-7 lg:min-h-full">

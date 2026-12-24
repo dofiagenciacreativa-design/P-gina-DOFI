@@ -5,7 +5,7 @@ import type { Client } from "@/data/clients";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { VideoTile } from "@/components/VideoTile";
-import { MagneticCta } from "@/components/MagneticCta";
+import { BotonCta } from "@/components/BotonCta";
 import { RUTA_FORMULARIO, VARIANTES_CTA } from "@/lib/cta";
 import { Reveal } from "@/components/Reveal";
 
@@ -50,7 +50,7 @@ export function FichaCliente({ client }: { client: Client }) {
             </Link>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="rounded-full border border-brand-lift/35 px-3 py-1 font-sans text-xs text-mist">
+              <span className="rounded-field border border-brand-lift/35 px-3 py-1 font-sans text-xs text-mist">
                 {client.sector}
               </span>
               <span className="font-sans text-sm text-mist-dim">
@@ -69,7 +69,7 @@ export function FichaCliente({ client }: { client: Client }) {
               {client.services.map((s) => (
                 <li
                   key={s}
-                  className="rounded-full border border-brand-lift/35 px-3.5 py-1.5 font-sans text-xs text-mist"
+                  className="rounded-field border border-brand-lift/35 px-3.5 py-1.5 font-sans text-xs text-mist"
                 >
                   {s}
                 </li>
@@ -85,7 +85,7 @@ export function FichaCliente({ client }: { client: Client }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${client.name} en Instagram`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-field border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       <InstagramLogo size={18} weight="fill" />
                     </a>
@@ -98,7 +98,7 @@ export function FichaCliente({ client }: { client: Client }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${client.name} en Facebook`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-field border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       <FacebookLogo size={18} weight="fill" />
                     </a>
@@ -111,7 +111,7 @@ export function FichaCliente({ client }: { client: Client }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${client.name} en TikTok`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-field border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       <TiktokLogo size={18} weight="fill" />
                     </a>
@@ -124,7 +124,7 @@ export function FichaCliente({ client }: { client: Client }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Sitio web de ${client.name}`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-field border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       <Globe size={18} weight="fill" />
                     </a>
@@ -136,7 +136,7 @@ export function FichaCliente({ client }: { client: Client }) {
                       href={o.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-brand-lift/35 px-3.5 py-1.5 font-sans text-xs text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="rounded-field border border-brand-lift/35 px-3.5 py-1.5 font-sans text-xs text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       {o.etiqueta}
                     </a>
@@ -152,7 +152,7 @@ export function FichaCliente({ client }: { client: Client }) {
             pantalla y hacia ver la pagina vacia. */}
         {client.cover && client.cover !== PORTADA_DE_RELLENO && (
           <section className="mx-auto max-w-[1400px] px-5 md:px-8">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] border border-brand-lift/25">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-card border border-brand-lift/25">
               <Image
                 src={client.cover}
                 alt={`Trabajo para ${client.name}`}
@@ -171,7 +171,7 @@ export function FichaCliente({ client }: { client: Client }) {
             <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
               {client.challenge && (
                 <Reveal>
-                  <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                  <h2 className="font-display text-lg font-bold text-accent">
                     El reto
                   </h2>
                   <p className="mt-6 font-sans text-lg leading-relaxed text-mist">
@@ -181,7 +181,7 @@ export function FichaCliente({ client }: { client: Client }) {
               )}
               {client.approach && (
                 <Reveal delay={0.1}>
-                  <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                  <h2 className="font-display text-lg font-bold text-accent">
                     Lo que hicimos
                   </h2>
                   <p className="mt-6 font-sans text-lg leading-relaxed text-mist">
@@ -197,7 +197,7 @@ export function FichaCliente({ client }: { client: Client }) {
         {hasResults && (
           <section className="border-y border-brand-lift/20 bg-deep/40 py-24">
             <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-              <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              <h2 className="font-display text-lg font-bold text-accent">
                 Resultados
               </h2>
               <dl className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -237,7 +237,7 @@ export function FichaCliente({ client }: { client: Client }) {
               {client.gallery.map((src, i) => (
                 <div
                   key={src + i}
-                  className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-brand-lift/25"
+                  className="relative aspect-[4/3] overflow-hidden rounded-card border border-brand-lift/25"
                 >
                   <Image
                     src={src}
@@ -275,11 +275,11 @@ export function FichaCliente({ client }: { client: Client }) {
         {/* Cierre */}
         <section className="border-t border-brand-lift/20 py-28 md:py-36">
           <div className="mx-auto max-w-[1400px] px-5 text-center md:px-8">
-            <h2 className="mx-auto max-w-[18ch] font-display text-4xl font-extrabold leading-[1.03] tracking-tighter text-foam md:text-6xl">
+            <h2 className="mx-auto max-w-[18ch] text-balance font-display text-4xl font-extrabold leading-[1.03] tracking-tighter text-foam md:text-6xl">
               Tu marca puede ser la siguiente
             </h2>
             <div className="mt-10 flex justify-center">
-              <MagneticCta href={RUTA_FORMULARIO}>{VARIANTES_CTA.cliente}</MagneticCta>
+              <BotonCta texto={VARIANTES_CTA.cliente} enlace={RUTA_FORMULARIO} />
             </div>
           </div>
         </section>

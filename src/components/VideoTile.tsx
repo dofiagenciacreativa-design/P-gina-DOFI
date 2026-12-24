@@ -26,7 +26,7 @@ export function VideoTile({ video }: { video: VideoSource }) {
   return (
     <figure className="group">
       <div
-        className={`relative overflow-hidden rounded-[20px] border border-brand-lift/25 bg-deep ${ratioClass[video.ratio]}`}
+        className={`relative overflow-hidden rounded-card border border-brand-lift/25 bg-deep ${ratioClass[video.ratio]}`}
       >
         {state === "idle" && (
           <>
@@ -92,7 +92,7 @@ export function VideoTile({ video }: { video: VideoSource }) {
             <button
               type="button"
               onClick={() => setState("idle")}
-              className="rounded-full border border-brand-lift/50 px-4 py-2 font-display text-xs font-semibold text-foam transition-colors hover:border-accent/70"
+              className="rounded-field border border-brand-lift/50 px-4 py-2 font-display text-xs font-semibold text-foam transition-colors hover:border-accent/70"
             >
               Volver a la portada
             </button>

@@ -8,6 +8,7 @@ import {
   MapPin,
 } from "@phosphor-icons/react/dist/ssr";
 import { Wordmark } from "./Wordmark";
+import { TierraFirme, Velero } from "./mar/Dibujos";
 import { MapaMini } from "./MapaMini";
 import { company, socialLinks, type SocialKey } from "@/config/company";
 import { NAV_LINKS } from "@/config/navegacion";
@@ -74,7 +75,7 @@ function ColTitle({ children }: { children: React.ReactNode }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-lift/20 bg-abyss">
+    <footer className="overflow-hidden border-t border-brand-lift/20 bg-abyss">
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-20">
         {/* Cuatro columnas */}
         {/* La primera columna era 1.4fr cuando llevaba un parrafo de tres
@@ -162,7 +163,12 @@ export function Footer() {
         </div>
 
         {/* Divisor */}
-        <div className="mt-14 border-t border-brand-lift/20 pt-8">
+        {/* El horizonte: el velero llega a Cuenca, tierra firme (2026-12-24). */}
+        <div className="relative mt-44 border-t border-brand-lift/40 pt-8 lg:mt-14">
+          <TierraFirme noche className="pointer-events-none absolute bottom-[calc(100%-5px)] left-0 w-[260px] -scale-x-100" />
+          <span aria-hidden="true" className="pie-velero">
+            <Velero />
+          </span>
           <p className="text-center font-sans text-sm text-fog">
             © {new Date().getFullYear()} {company.name}. Todos los derechos
             reservados. Sistemas por{" "}
@@ -181,7 +187,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-field border border-brand-lift/35 text-mist transition-colors duration-300 hover:border-accent/70 hover:text-accent"
                     >
                       <Icon size={18} weight="fill" />
                     </a>

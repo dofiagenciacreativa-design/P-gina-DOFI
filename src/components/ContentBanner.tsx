@@ -55,6 +55,9 @@ import type {
  * le entrega el boton, ya con las coordenadas elegidas en el Studio. Un
  * banner sin `escena` es el de siempre: la imagen entera de Sanity.
  *
+ * DESDE EL 2026-12-24 este es el estilo «clásico»: lo normal es el estilo
+ * «mar» (home/BannersInicio.tsx). Se elige banner por banner en el panel.
+ *
  * MOVIMIENTO
  * -----------------------------------------------------------------
  * Entrada sutil de la imagen (opacity + 20px de translateY) y del boton
@@ -131,6 +134,7 @@ const FOTOS_RETIRADAS = [
 ];
 
 export function ContentBanner({
+  id,
   backgroundImage,
   backgroundImageAlt,
   hotspot,
@@ -158,6 +162,7 @@ export function ContentBanner({
     );
     return (
       <BannerHibrido
+        id={id}
         escena={escena}
         lineas={lineas}
         alt={backgroundImageAlt}
@@ -186,7 +191,7 @@ export function ContentBanner({
     : "50% 50%";
 
   return (
-    <section className="relative w-full">
+    <section data-banner={id} className="relative w-full">
       <Reveal y={20}>
         <div className="group relative h-[380px] w-full overflow-hidden sm:h-[440px] md:h-[520px] lg:h-[600px]">
           {backgroundImage ? (

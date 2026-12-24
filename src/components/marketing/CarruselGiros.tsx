@@ -235,7 +235,7 @@ function FichaEmpresa({ empresa, oculta, redonda }: { empresa: EmpresaGiro; ocul
   if (redonda) return <LogoRedondo empresa={empresa} oculta={oculta} className="h-16 w-16" />;
   return (
     <div
-      className="flex h-16 items-center justify-center rounded-2xl bg-white px-3 shadow-[0_10px_24px_-18px_rgba(26,15,61,0.4)]"
+      className="flex h-16 items-center justify-center rounded-card bg-white px-3 shadow-[0_10px_24px_-18px_rgba(26,15,61,0.4)]"
       style={{ width: ANCHO_FICHA_RECTANGULAR }}
     >
       {empresa.logo ? (
@@ -304,7 +304,7 @@ function FilaEmpresas({
           </p>
 
           {n === 0 ? (
-            <p className="mt-3 flex h-16 w-fit max-w-full items-center rounded-2xl bg-white/70 px-5 font-sans text-[15px] text-ink-muted shadow-[0_10px_28px_-22px_rgba(26,15,61,0.35)]">
+            <p className="mt-3 flex h-16 w-fit max-w-full items-center rounded-card bg-white/70 px-5 font-sans text-[15px] text-ink-muted shadow-[0_10px_28px_-22px_rgba(26,15,61,0.35)]">
               Pronto verás aquí las empresas de este giro.
             </p>
           ) : caben ? (
@@ -520,9 +520,9 @@ export function CarruselGiros({
     return (
       <div data-giros="vacio" className={RAIZ}>
         <div aria-hidden="true" className={`flex gap-1.5 sm:gap-2.5 ${ALTO_TIRA}`}>
-          <span className="h-full flex-[2.9_1_0%] rounded-[22px] bg-[linear-gradient(165deg,rgba(109,75,201,0.16)_0%,rgba(75,42,147,0.07)_100%)]" />
+          <span className="h-full flex-[2.9_1_0%] rounded-card bg-[linear-gradient(165deg,rgba(109,75,201,0.16)_0%,rgba(75,42,147,0.07)_100%)]" />
           {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="h-full flex-[1_1_0%] rounded-[22px] bg-brand/[0.05]" />
+            <span key={i} className="h-full flex-[1_1_0%] rounded-card bg-brand/[0.05]" />
           ))}
         </div>
         <p className="mt-6 font-sans text-[15px] text-ink-muted">
@@ -611,7 +611,7 @@ export function CarruselGiros({
                   if (seleccionPorCursor && e.pointerType === "mouse") elegir(i);
                 }}
                 style={estilo}
-                className={`relative h-full shrink-0 cursor-pointer overflow-hidden rounded-[22px] text-left outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${flexServidor} ${
+                className={`relative h-full shrink-0 cursor-pointer overflow-hidden rounded-card text-left outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${flexServidor} ${
                   abierto ? "shadow-[0_26px_50px_-28px_rgba(75,42,147,0.75)]" : "shadow-none"
                 }`}
               >

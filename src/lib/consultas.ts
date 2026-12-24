@@ -332,6 +332,8 @@ export const QUERY_PAGINA_INICIO = `{
       "ancho": backgroundImage.asset->metadata.dimensions.width,
       "alto": backgroundImage.asset->metadata.dimensions.height,
       escena,
+      estilo,
+      apoyo,
       lineas,
       ajusteFoto,
       "foto": fotoPrimerPlano{
@@ -354,6 +356,7 @@ export const QUERY_PAGINA_INICIO = `{
     // retina a ese tamaño mayor.
     "imagen": heroImage.asset->url + "?w=2400&auto=format",
     "imagenAlt": coalesce(heroImageAlt, ""),
+    fondo,
     "hotspot": heroImage.hotspot{ x, y }
   }
 }`;

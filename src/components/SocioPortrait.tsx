@@ -34,7 +34,7 @@ export function SocioPortrait({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="relative aspect-[4/5] overflow-hidden rounded-[20px] border border-brand-lift/25 lg:aspect-[5/7]"
+      className="relative aspect-[4/5] overflow-hidden rounded-card border border-brand-lift/25 lg:aspect-[5/7]"
     >
       <motion.div
         initial={reduce ? false : { scale: 1.12 }}

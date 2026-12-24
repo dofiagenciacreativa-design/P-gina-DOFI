@@ -4,6 +4,8 @@ import { getPaginaFeniax, type SeccionClientesChat, type SeccionFeniax, type Tip
 import { FeniaxPortada } from "./FeniaxPortada";
 import type { ConversacionHero } from "./HeroConversaciones";
 import { FeniaxQueEs } from "./FeniaxQueEs";
+import { Oleaje } from "@/components/mar/Oleaje";
+import { EmbudoRemolino } from "./EmbudoRemolino";
 import { FeniaxEditorial } from "./FeniaxEditorial";
 import { FeniaxMetodo } from "./FeniaxMetodo";
 import { FeniaxClientes } from "./FeniaxClientes";
@@ -48,7 +50,18 @@ function Seccion({
     case "aboutBanner":
       return <FeniaxQueEs seccion={seccion} id={id} nivel={nivel} />;
     case "navigationBanner":
-      return <FeniaxEditorial seccion={seccion} id={id} nivel={nivel} />;
+      // El embudo va en el mismo bloque, un solo elemento raíz: la vista previa
+      // del panel cuenta las secciones por los hijos de <main>.
+      return (
+        <div>
+          <FeniaxEditorial seccion={seccion} id={id} nivel={nivel} />
+          {/* El agua sube sobre el bloque anterior: ahí empieza el remolino. */}
+          <div className="relative">
+            <Oleaje color="#160A20" />
+            <EmbudoRemolino />
+          </div>
+        </div>
+      );
     case "methodBanner":
       return <FeniaxMetodo seccion={seccion} id={id} nivel={nivel} />;
     case "chatClientsBanner":

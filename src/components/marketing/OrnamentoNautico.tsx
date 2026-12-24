@@ -1,3 +1,4 @@
+import { RosaVientos } from "@/components/mar/Dibujos";
 import type { CSSProperties, ReactNode } from "react";
 import { Anchor, Boat, CompassRose, Crosshair, Sailboat, Star, SteeringWheel } from "@phosphor-icons/react/dist/ssr";
 
@@ -12,7 +13,7 @@ import { Anchor, Boat, CompassRose, Crosshair, Sailboat, Star, SteeringWheel } f
  * SERVIDOR, NO CLIENTE: tanto el hover como la animación ambiental son CSS
  * puro (`group-hover`, `@keyframes` en globals.css), no hace falta
  * JavaScript. Cada sección envuelve su contenido en un contenedor con
- * `group/nautico` (nombrado para no chocar con otros `group` que ya usan
+ * `carta-nautica group/nautico` (nombrado para no chocar con otros `group` que ya usan
  * esas mismas secciones, como la flecha de "Ver todas en Google"): al pasar
  * el cursor por CUALQUIER parte de la sección -- texto, botones, huecos --
  * los ornamentos reaccionan, porque `pointer-events-none` los vuelve
@@ -173,40 +174,25 @@ type PropsIcono = {
   retraso?: number;
 };
 
-/** Un icono nautico de Phosphor: timon, velero, brujula, ancla, barco o
- *  coordenadas (una mira/crosshair). Trazo fino o "light" segun la capa. */
-export function OrnamentoIcono({ motivo, ...props }: PropsIcono & { motivo: keyof typeof ICONOS }) {
-  const Icono = ICONOS[motivo];
+/**
+ * Desde el rediseño «El viaje» (2026-12-24) los iconos sueltos (timon, ancla,
+ * velero…) ya no se dibujan: eran relleno. En su lugar, cada seccion clara es
+ * un trozo de carta de navegacion (.carta-nautica, globals.css) y la pieza
+ * principal es una rosa de los vientos grande y tenue. Las llamadas se
+ * conservan: dicen donde va la rosa en cada seccion.
+ */
+export function OrnamentoIcono({ capa, className }: PropsIcono & { motivo: keyof typeof ICONOS }) {
+  if (capa !== "principal") return null;
   return (
-    <Base motivo={motivo} {...props}>
-      <Icono weight={PESO_CAPA[props.capa]} className="h-full w-full" />
-    </Base>
+    <div aria-hidden="true" className={`pointer-events-none absolute opacity-[0.16] ${className}`}>
+      <RosaVientos className="absolute left-1/2 top-1/2 w-[260%] max-w-none -translate-x-1/2 -translate-y-1/2" />
+    </div>
   );
 }
 
-/**
- * Delfin: el simbolo central de DOFI (la pagina lo dice explicitamente en
- * "¿Qué es DOFI?"). No existe como icono en la libreria del proyecto, asi
- * que es un trazo propio -- una silueta saltando -- coherente con el resto
- * (lineas finas, sin relleno solido salvo el hocico/aleta/cola, que son lo
- * que la vuelve reconocible como delfin y no como un simple garabato).
- */
-export function OrnamentoDelfin(props: PropsIcono) {
-  return (
-    <Base motivo="delfin" {...props}>
-      <svg viewBox="0 0 200 160" className="h-full w-full" fill="none">
-        {/* Cuerpo: un solo trazo grueso en curva, el gesto de un salto. */}
-        <path d="M32 150 Q10 92 52 56 Q90 24 142 30" stroke="currentColor" strokeWidth="15" strokeLinecap="round" />
-        {/* Hocico: remata la curva en punta, hacia donde "entra al agua". */}
-        <path d="M32 150 L40 186 L15 158 Z" fill="currentColor" />
-        {/* Aleta dorsal, en la cresta del salto. */}
-        <path d="M76 46 L84 6 L108 36 Z" fill="currentColor" />
-        {/* Cola: dos lobulos que se juntan en punta, como una aleta caudal. */}
-        <path d="M142 30 L184 4 L152 40 Z" fill="currentColor" />
-        <path d="M142 30 L188 30 L150 46 Z" fill="currentColor" />
-      </svg>
-    </Base>
-  );
+/** Fuera de uso desde el 2026-12-24: los delfines de verdad son los del mar. */
+export function OrnamentoDelfin(_: PropsIcono) {
+  return null;
 }
 
 /** Oleaje: varias lineas de mar superpuestas, con distinto grosor y color
@@ -249,15 +235,8 @@ export function OrnamentoRuta({ className, color = "brand", ambiente, duracion, 
 
 /** Un nodo chico -- un punto de referencia en una ruta, o simplemente un
  *  acento naranja suelto. Con `ambiente="pulsar"` respira muy despacio. */
-export function OrnamentoNodo({ className, color = "accent", ambiente = "pulsar", duracion, retraso }: Omit<PropsIcono, "capa">) {
-  return (
-    <Base motivo="nodo" className={className} capa="acento" color={color} ambiente={ambiente} duracion={duracion} retraso={retraso}>
-      <svg viewBox="0 0 40 40" className="h-full w-full" fill="none">
-        <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-        <circle cx="20" cy="20" r="6" fill="currentColor" />
-      </svg>
-    </Base>
-  );
+export function OrnamentoNodo(_: Omit<PropsIcono, "capa">) {
+  return null; // fuera de uso desde el 2026-12-24: puntos sueltos, puro relleno
 }
 
 /** El trazo de pincel del isotipo de DOFI (public/logo-dofi-mark.png), como

@@ -50,7 +50,7 @@ export function MapaMini() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Ver la ubicación de ${company.shortName} en Google Maps: ${company.location.fullLabel}`}
-      className="group/mapa mt-5 block w-full max-w-[280px] overflow-hidden rounded-xl border border-brand-lift/25 bg-deep transition-colors duration-300 hover:border-accent/60"
+      className="group/mapa mt-5 block w-full max-w-[280px] overflow-hidden rounded-card border border-brand-lift/25 bg-deep transition-colors duration-300 hover:border-accent/60"
     >
       {/* Plano estilizado. aria-hidden: no aporta informacion que el texto
           de abajo y el aria-label del enlace no den ya. */}

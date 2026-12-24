@@ -9,7 +9,9 @@
    junto a `html` mas abajo); no heredan del lienzo base, se migran en
    sprints propios.
    Acento unico: naranja DOFI. Marca: purpura profundo DOFI.
-   Escala de radios: pill (interactivo) / 20px (tarjetas) / 12px (inputs)
+   Escala de radios (2026-12-24, «El viaje»): 4px en todo lo que se toca y 6px
+   en tarjetas. El circulo queda para lo que es redondo de verdad: la brujula,
+   el catalejo, las caras.
    ============================================================ */
 
 @theme {
@@ -46,12 +48,13 @@
 
   /* Tipografia. --font-geist-sans es el nombre fijo que expone el paquete
      oficial geist/font/sans (ver layout.tsx), no --font-geist. */
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rotulo), ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "wdth" 112;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Radios */
-  --radius-card: 20px;
-  --radius-field: 12px;
+  --radius-card: 6px;
+  --radius-field: 4px;
 
   /* Capas */
   --z-grain: 60;
@@ -285,6 +288,13 @@ body {
     padding-bottom: var(--pantalla-abajo);
   }
 
+  /* La portada del Inicio: escena mas borda, juntas, una pantalla. */
+  @media (min-width: 1024px) {
+    .portada-mar {
+      min-height: max(600px, 100svh);
+    }
+  }
+
   @media (min-width: 768px) {
     main > .pantalla:first-child {
       min-height: 100vh;
@@ -358,82 +368,108 @@ body {
   }
 }
 
-/* Colores del boton: llegan por variables desde ContentBanner.tsx porque el
-   color es un dato del banner (se elige en Sanity), y una clase de Tailwind
-   armada en tiempo de ejecucion no sobreviviria al purgado de CSS.
-
-   El aro solido de 3px es lo que garantiza que el boton no se funda con la
-   imagen: cada banner tiene un fondo distinto y debajo del boton puede caer
-   cualquier tono. Va como primera capa del box-shadow (no como `border`)
-   para no alterar el tamaño de la caja ni el calculo de posicion. */
-.banner-cta-boton {
-  background-color: var(--cta-bg);
-  color: var(--cta-fg);
-  box-shadow:
-    0 0 0 3px var(--cta-aro),
-    0 18px 42px -12px rgba(18, 10, 38, 0.65),
-    0 4px 14px rgba(18, 10, 38, 0.35);
-}
-
-.banner-cta-boton:hover {
-  background-color: var(--cta-bg-hover);
-  box-shadow:
-    0 0 0 3px var(--cta-aro),
-    0 24px 52px -12px rgba(18, 10, 38, 0.7),
-    0 6px 18px rgba(18, 10, 38, 0.4);
-}
-
-/* El foco global es un contorno naranja: sobre un boton naranja no se ve.
-   Aca se cambia por blanco con un halo oscuro alrededor, que se distingue
-   sobre los cuatro fondos (naranja, blanco, azul casi negro y morado). */
-.banner-cta-boton:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 4px;
-  box-shadow:
-    0 0 0 3px var(--cta-aro),
-    0 0 0 8px rgba(18, 10, 38, 0.6),
-    0 18px 42px -12px rgba(18, 10, 38, 0.65);
-}
-
-/* Destello: una franja de luz cruza el boton cada tanto, y otra vez al pasar
-   el cursor o enfocarlo con teclado (pedido del 2026-10-07: "usa reactbits
-   si ... botones"). Tecnica adaptada de ShinyText de React Bits (c) 2026
-   David Haz, MIT + Commons Clause, como .texto-brillo: un degradado 2,5
-   veces mas ancho que el boton que se desplaza con background-position.
-
-   Va DEBAJO del texto (z-index -1 dentro del contexto que abre `isolation`):
-   brilla el relleno, el texto nunca pierde contraste. Los dos extremos del
-   degradado son transparentes, asi que en reposo no se ve nada. Sin
-   overflow:hidden (que cambiaria la linea base del boton): el destello se
-   recorta solo con el mismo radio. Con movimiento reducido no aparece. */
-.banner-cta-boton {
+/* EL BOTON (BotonCta.tsx, 2026-12-24): una placa recta (--placa) y un bloque
+   de tinta (--tinta) con la flecha. La tinta es un solo pseudo-elemento del
+   ancho de la placa, corrido a la derecha: al pasar el cursor se desliza hasta
+   cubrirla, con la cresta de una ola en su borde. Solo se anima transform y el
+   color del texto. */
+.boton-dofi {
+  --flecha: 3.35em;
   position: relative;
   isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--placa);
+  color: var(--tinta);
+  text-align: left;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  box-shadow: 0 14px 30px -16px rgba(18, 10, 38, 0.7);
+  transition:
+    color 0.32s ease,
+    scale 0.2s ease;
 }
-
-.banner-cta-boton::after {
+.boton-dofi::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px -1px -1px auto;
   z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: linear-gradient(
-    110deg,
-    transparent 0%,
-    transparent 40%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 60%,
-    transparent 100%
-  );
-  background-size: 250% 100%;
-  background-position: 0% 0;
-  animation: cta-destello 7s cubic-bezier(0.45, 0, 0.55, 1) 2.5s infinite;
+  width: calc(100% + 26px);
+  background-color: var(--tinta);
+  transform: translateX(calc(100% - var(--flecha) - 1px));
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.25, 1);
+  /* La cresta: el borde izquierdo ondulado de la tinta. */
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 60' preserveAspectRatio='none'%3E%3Cpath d='M14 0H8C2 10 12 20 6 30S2 50 8 60h6z'/%3E%3C/svg%3E") left / 14px 100% no-repeat,
+    linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 60' preserveAspectRatio='none'%3E%3Cpath d='M14 0H8C2 10 12 20 6 30S2 50 8 60h6z'/%3E%3C/svg%3E") left / 14px 100% no-repeat,
+    linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat;
 }
-
-.banner-cta-boton:hover::after,
-.banner-cta-boton:focus-visible::after {
-  animation: cta-destello-ya 0.9s cubic-bezier(0.45, 0, 0.55, 1) 1;
+.boton-dofi__texto {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  padding: 0.85em 1.15em 0.85em 1.35em;
+}
+.boton-dofi__flecha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--flecha);
+  color: var(--placa);
+}
+.boton-dofi__flecha > svg {
+  transition: translate 0.4s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.boton-dofi--normal {
+  min-height: 54px;
+  font-size: 15.5px;
+}
+.boton-dofi--medio {
+  min-height: 56px;
+  font-size: 15.5px;
+}
+.boton-dofi--grande {
+  min-height: 58px;
+  font-size: 16px;
+}
+@media (min-width: 768px) {
+  .boton-dofi--normal {
+    min-height: 60px;
+    font-size: 17px;
+  }
+  .boton-dofi--medio {
+    min-height: 64px;
+    font-size: 18px;
+  }
+  .boton-dofi--grande {
+    min-height: 70px;
+    font-size: 20px;
+  }
+}
+@media (hover: hover) {
+  .boton-dofi:hover {
+    color: var(--placa);
+  }
+  .boton-dofi:hover::before {
+    transform: translateX(0);
+  }
+  .boton-dofi:hover .boton-dofi__flecha > svg {
+    translate: 0.22em 0;
+  }
+}
+.boton-dofi:active {
+  scale: 0.985;
+}
+/* El foco global es naranja: sobre un boton naranja no se ve. Blanco con un
+   halo oscuro se distingue sobre todos los fondos. */
+.boton-dofi:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px rgba(18, 10, 38, 0.65);
 }
 
 /* Los iconos de herramientas del hero de ChatBots/CRM: flotan muy despacio
@@ -456,31 +492,6 @@ body {
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes cta-destello {
-  0% {
-    background-position: 100% 0;
-  }
-  16%,
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes cta-destello-ya {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .banner-cta-boton::after {
-    animation: none;
   }
 }
 
@@ -839,84 +850,787 @@ body {
     hero-float-cta 8.8s ease-in-out 870ms infinite;
 }
 
-/* ============================================================
-   TARJETAS DE CAPACIDADES — borde iluminado que sigue el cursor
-   (ver src/components/CapabilityBand.tsx)
-
-   Sprint "Nueva animacion hover para las 4 cards": reemplaza por completo
-   el cambio cromatico de toda la superficie (version anterior) por un
-   glow que se ve UNICAMENTE en el perimetro de la tarjeta y sigue la
-   posicion real del cursor. La tarjeta nunca se mueve, inclina, rota ni
-   escala -- lo unico que se anima es este pseudo-elemento de borde.
-   Fondo, texto e icono se quedan en su estado normal siempre.
-
-   Tecnica (deliberadamente NO un radial-gradient suelto haciendo de
-   spotlight interior -- eso es exactamente lo que este sprint pidio
-   evitar): el pseudo-elemento pinta un radial-gradient centrado en
-   --mouse-x/--mouse-y sobre TODA la tarjeta, pero un mask de dos capas en
-   content-box/padding-box + mask-composite:exclude recorta ese gradiente
-   a un anillo del grosor de `padding` -- el interior queda 100%
-   transparente pase lo que pase con el gradiente. `filter: blur()` sobre
-   el propio anillo da el halo exterior sutil pedido, sin necesitar una
-   segunda capa.
-
-   --mouse-x/--mouse-y las actualiza JS directo sobre el elemento
-   (`el.style.setProperty`, ver CapabilityBand.tsx) sin setState de React
-   y sin adjuntar el listener en touch (pointer:fine/hover:hover gatea
-   ademas la aparicion via CSS abajo). Con reduced-motion se elimina el
-   pseudo-elemento entero: la tarjeta queda siempre en su estado limpio.
-
-   FIX (spec "Corregir cards sin alterar su diseño original"): al reescribir
-   esta regla para el glow se perdio `background-color: var(--color-canvas)`
-   -- la card jamas cambio de posicion/tamaño (layout intacto), pero al
-   quedar sin fondo opaco la imagen del Hero se veia "a traves" del padding
-   superior, dando la sensacion de que las cards se habian corrido hacia
-   arriba/superpuesto con el Hero. Se restaura aca. */
-.capacidad-card {
-  position: relative;
+/* Las secciones claras son un trozo de carta de navegacion: la cuadricula va
+   en un pseudo-elemento, sobre el fondo y debajo de todo lo demas. */
+.carta-nautica {
   isolation: isolate;
-  /* Vidrio sobre el fondo oscuro del hero (version premium del 2026-10-07):
-     opaco lo justo para que el oleaje del fondo no compita con el texto. */
-  background-color: rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  --mouse-x: 50%;
-  --mouse-y: 50%;
 }
-
-.capacidad-card::before {
+.carta-nautica::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(
-    240px circle at var(--mouse-x) var(--mouse-y),
-    color-mix(in srgb, white 35%, var(--color-accent-lift)) 0%,
-    var(--color-accent) 32%,
-    var(--color-brand-lift) 64%,
-    transparent 82%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  filter: blur(1px);
-  opacity: 0;
-  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
   pointer-events: none;
+  background-image:
+    linear-gradient(rgba(75, 42, 147, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 42, 147, 0.06) 1px, transparent 1px);
+  background-size: 88px 88px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .capacidad-card:hover::before,
-  .capacidad-card:focus-within::before {
+/* El embudo de ventas de FENIAX (src/components/feniax/EmbudoRemolino.tsx). */
+.embudo {
+  background:
+    radial-gradient(50% 60% at 72% 80%, rgba(237, 109, 25, 0.2), transparent 70%),
+    radial-gradient(60% 70% at 70% 20%, rgba(121, 40, 131, 0.55), transparent 72%),
+    linear-gradient(180deg, #160a20, #1d0e29 40%, #160a20);
+}
+.embudo__etapa {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 0.1rem 1.25rem;
+  padding: clamp(0.5rem, 1.35svh, 0.85rem) 0.25rem clamp(0.5rem, 1.35svh, 0.85rem) 1.1rem;
+  text-align: left;
+  color: rgba(244, 240, 255, 0.72);
+  cursor: default;
+  transition: color 0.3s ease;
+}
+.embudo__etapa::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #ed6d19, #e5352a);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.embudo__etapa[aria-current] {
+  color: #ffffff;
+}
+.embudo__etapa[aria-current]::before {
+  transform: scaleY(1);
+}
+@media (min-width: 640px) {
+  .embudo__etapa {
+    grid-template-columns: 10.5rem 1fr;
+    align-items: baseline;
+  }
+}
+.embudo__delfin {
+  position: absolute;
+  right: 0;
+  bottom: -3%;
+  width: 31%;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(8, 3, 16, 0.6));
+}
+
+/* El pie: el velero cruza el horizonte y llega a Cuenca (Footer.tsx). La caja
+   ocupa todo el ancho y es la que se desliza: solo transform y opacity. */
+.pie-velero {
+  position: absolute;
+  inset: auto 0 calc(100% - 5px);
+  color: #b49bff;
+  pointer-events: none;
+  animation: pie-velero 46s linear infinite;
+}
+.pie-velero > svg {
+  display: block;
+  width: 34px;
+  height: auto;
+  transform: scaleX(-1);
+}
+@keyframes pie-velero {
+  from {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+  4%,
+  90% {
     opacity: 1;
+  }
+  to {
+    transform: translate3d(290px, 0, 0);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pie-velero {
+    transform: translate3d(62%, 0, 0);
+    opacity: 1;
+    animation: none !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .capacidad-card::before {
-    display: none;
+/* ============================================================
+   EL MENU (src/components/Nav.tsx, 2026-12-24)
+   Claro al bajar; transparente sobre una portada oscura.
+   ============================================================ */
+.nav-dofi {
+  --nav-texto: rgba(26, 15, 61, 0.78);
+  --nav-fuerte: var(--color-brand);
+  --nav-tenue: var(--color-ink-muted);
+  --nav-linea: rgba(75, 42, 147, 0.28);
+  --nav-velo: rgba(75, 42, 147, 0.09);
+  background-color: rgba(253, 251, 247, 0.97);
+  box-shadow: 0 1px 0 rgba(75, 42, 147, 0.14);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.nav-logo > img {
+  transition: opacity 0.35s ease;
+}
+.nav-logo > img + img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+body:has([data-portada-oscura]) .nav-dofi:not([data-solido]) {
+  --nav-texto: rgba(244, 240, 255, 0.86);
+  --nav-fuerte: #ffffff;
+  --nav-tenue: rgba(244, 240, 255, 0.8);
+  --nav-linea: rgba(244, 240, 255, 0.42);
+  --nav-velo: rgba(244, 240, 255, 0.14);
+  background-color: transparent;
+  box-shadow: none;
+}
+body:has([data-portada-oscura]) .nav-dofi:not([data-solido]) .nav-logo > img {
+  opacity: 0;
+}
+body:has([data-portada-oscura]) .nav-dofi:not([data-solido]) .nav-logo > img + img {
+  opacity: 1;
+}
+
+/* El velero que avanza con la lectura, y su estela naranja. */
+.nav-travesia {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-travesia {
+      position: absolute;
+      inset: auto 0 -1px;
+      display: block;
+      height: 2px;
+      pointer-events: none;
+    }
+    .nav-travesia::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-accent);
+      transform-origin: 0 50%;
+      animation: estela linear both;
+      animation-timeline: scroll(root);
+    }
+    .nav-travesia__velero {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 26px;
+      height: 22px;
+      color: var(--color-brand);
+      animation: veleta linear both;
+      animation-timeline: scroll(root);
+    }
+    .nav-dofi:not([data-solido]) .nav-travesia {
+      opacity: 0;
+    }
+  }
+}
+@keyframes estela {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes veleta {
+  to {
+    left: calc(100% - 26px);
+  }
+}
+
+/* ============================================================
+   EL METODO DOFI (src/components/metodo/MetodoTravesia.tsx, 2026-12-24)
+   Una carta de navegacion que se recorre de izquierda a derecha con el
+   scroll normal: la ventana queda fija y el carril se desliza. Es una
+   animacion ligada al scroll (CSS, la mueve la tarjeta grafica). Donde no
+   existe, o con «menos movimiento», el carril se desliza con el dedo, la
+   rueda o las flechas.
+   ============================================================ */
+.travesia {
+  --tramo: clamp(270px, 74vw, 330px);
+  --agua: clamp(212px, 29svh, 270px);
+  --arribo: -14cqw;
+  --alto-figura: min(38svh, calc(var(--tramo) * 1.16));
+  /* La altura a la que corre la ruta, sobre las cabezas. */
+  --ruta: calc(var(--agua) * 0.83 + var(--alto-figura) + 6px);
+  position: relative;
+  color: var(--color-ink);
+  background-color: #fbf7f0;
+}
+.travesia__ventana {
+  position: relative;
+  height: max(560px, 100svh);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  container-type: inline-size;
+}
+/* El papel de la carta: cuadricula, rumbos y curvas de profundidad. */
+.travesia__carta {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(75, 42, 147, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 42, 147, 0.075) 1px, transparent 1px);
+  background-size: 88px 88px;
+  background-position: 0 -20px;
+}
+/* La rosa va fija: la carta se mueve por debajo de quien navega. */
+.travesia__rosa {
+  position: absolute;
+  right: -6%;
+  top: -34%;
+  width: max(62%, 760px);
+  opacity: 0.26;
+}
+.travesia__carril {
+  position: relative;
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.travesia__tramo:first-child {
+  margin-left: -74cqw;
+  scroll-snap-align: none;
+}
+.travesia__inicio {
+  flex: none;
+  scroll-snap-align: start;
+  width: 100cqw;
+  padding: calc(var(--alto-nav) + clamp(1rem, 4svh, 2.5rem)) 1.25rem 0;
+}
+.travesia__tramo {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template: 1fr var(--agua) / minmax(0, 1fr);
+  width: var(--tramo);
+  scroll-snap-align: center;
+}
+.travesia__figura {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  justify-self: center;
+  height: var(--alto-figura);
+  aspect-ratio: 0.945;
+  margin-bottom: calc(var(--agua) * -0.17);
+}
+.travesia__figura > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transition: translate 0.55s cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+.travesia__texto {
+  position: relative;
+  z-index: 3;
+  padding: clamp(2.6rem, 6svh, 3.6rem) 1.1rem 1rem;
+  color: var(--color-foam);
+}
+/* Lo que entrega cada quien: una banderola en la ruta. */
+.travesia__entrega {
+  position: absolute;
+  bottom: var(--ruta);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  padding: 0.42em 0.95em 0.5em 0.8em;
+  white-space: nowrap;
+  font-size: 14.5px;
+  line-height: 1.2;
+  color: var(--color-deep);
+  background: #ffc387;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  padding-right: 1.5em;
+}
+.travesia__entrega::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--color-accent);
+}
+.travesia__ruta {
+  position: absolute;
+  bottom: calc(var(--ruta) - 11px);
+  left: 0;
+  width: 100%;
+  height: 54px;
+  overflow: visible;
+}
+.travesia__agua {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: var(--agua);
+  background: linear-gradient(180deg, #2f1a70 0%, #1c0f42 62%, #150b33 100%);
+}
+.travesia__velero {
+  position: absolute;
+  bottom: calc(var(--agua) - 10px);
+  left: 4%;
+  width: clamp(130px, 17cqw, 280px);
+}
+.travesia__tierra {
+  position: relative;
+  flex: none;
+  width: min(100cqw, 46rem);
+  scroll-snap-align: end;
+}
+.travesia__tierra > svg {
+  position: absolute;
+  bottom: calc(var(--agua) - 16px);
+  right: 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) {
+  .travesia__tramo:hover .travesia__figura > img {
+    translate: 0 -5%;
+  }
+}
+@media (min-width: 1024px) {
+  .travesia {
+    --tramo: clamp(300px, 27vw, 430px);
+    --alto-figura: clamp(210px, 49svh, 500px);
+    --arribo: 31cqw;
+  }
+  .travesia__tramo:first-child {
+    margin-left: 0;
+  }
+  .travesia__inicio {
+    --margen: max(3rem, calc((100cqw - var(--container-page)) / 2 + 3.5rem));
+    width: calc(var(--margen) + 25rem);
+    padding-left: var(--margen);
+  }
+  .travesia__texto {
+    padding-inline: 1.5rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .travesia__recorrido {
+      view-timeline: --travesia block;
+      height: calc(100svh + 9 * var(--tramo) - 40vw);
+    }
+    .travesia__ventana {
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      /* Sin el iman del deslizamiento con el dedo: corria la primera pantalla. */
+      scroll-snap-type: none;
+    }
+    .travesia__carril {
+      animation: travesia-paneo linear both;
+      animation-timeline: --travesia;
+      animation-range: contain 0% contain 100%;
+    }
+    .travesia__carta {
+      animation: travesia-carta linear both;
+      animation-timeline: --travesia;
+      animation-range: contain 0% contain 100%;
+    }
+    .travesia__velero {
+      animation: travesia-velero linear both;
+      animation-timeline: --travesia;
+      animation-range: contain 0% contain 100%;
+    }
+    /* Cada quien sale del agua cuando le toca. */
+    .travesia__figura {
+      animation: travesia-asoma cubic-bezier(0.3, 1.25, 0.5, 1) both;
+      animation-timeline: --travesia;
+      animation-range: contain calc((var(--i) - 2.1) * 11.5%) contain calc((var(--i) - 2.1) * 11.5% + 13%);
+    }
+    .travesia__entrega {
+      animation: travesia-iza ease-out both;
+      animation-timeline: --travesia;
+      animation-range: contain calc((var(--i) - 1.1) * 11.5%) contain calc((var(--i) - 1.1) * 11.5% + 5%);
+    }
+  }
+}
+@keyframes travesia-paneo {
+  to {
+    transform: translate3d(calc(100cqw - 100%), 0, 0);
+  }
+}
+@keyframes travesia-carta {
+  to {
+    background-position: -704px -20px;
+  }
+}
+/* Al final fondea antes del faro, que en el telefono queda mas a la izquierda. */
+@keyframes travesia-velero {
+  78% {
+    transform: translate3d(30cqw, 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--arribo), 0, 0);
+  }
+}
+@keyframes travesia-asoma {
+  from {
+    transform: translate3d(0, 78%, 0) rotate(-5deg);
+  }
+}
+@keyframes travesia-iza {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.velero-mece {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: velero-mece 5s ease-in-out infinite;
+}
+@keyframes velero-mece {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(2px);
+  }
+}
+.faro-haz {
+  transform-box: view-box;
+  animation: faro-haz 7s ease-in-out infinite;
+}
+@keyframes faro-haz {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: rotate(11deg);
+    opacity: 0.55;
+  }
+}
+
+/* ============================================================
+   EL MAR VIVO (src/components/mar/MarVivo.tsx, 2026-12-24)
+   La foto quieta esta desde el principio; el lienzo 3D aparece encima cuando
+   su primer cuadro esta dibujado.
+   ============================================================ */
+.mar-foto {
+  object-position: 50% 50%;
+}
+@media (min-aspect-ratio: 17/20) {
+  .mar-foto {
+    object-position: var(--mira, 50%) 50%;
+  }
+}
+.mar-lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.mar-lienzo[data-listo] {
+  opacity: 1;
+}
+
+/* El catalejo: al pulsar «Mirar a lo lejos» todo se oscurece menos el circulo
+   por el que se mira. Lo que se ve adentro, acercado, lo dibuja el motor en el
+   mismo lienzo; aqui van el tubo de bronce y la oscuridad de alrededor. */
+.catalejo {
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.catalejo__tubo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px rgba(12, 5, 32, 0.9),
+    inset 0 0 46px 14px rgba(12, 5, 32, 0.8),
+    0 0 0 5px #7c4516,
+    0 0 0 8px #ffdca6,
+    0 0 0 19px #d98a3d,
+    0 0 0 22px #6b3a12,
+    0 0 0 200vmax rgba(10, 5, 26, 0.94);
+}
+[data-mirando] {
+  cursor: none;
+  touch-action: none;
+}
+[data-mirando] .catalejo {
+  opacity: 1;
+}
+.portada-texto {
+  transition: opacity 0.35s ease;
+}
+[data-mirando] .portada-texto {
+  opacity: 0;
+  visibility: hidden;
+}
+.catalejo-boton {
+  position: absolute;
+  right: max(1.25rem, calc((100% - var(--container-page)) / 2 + 3.5rem));
+  top: calc(var(--alto-nav) + 0.75rem);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.9rem 0 0.7rem;
+  border-radius: 4px;
+  font-size: 14.5px;
+  color: var(--color-foam);
+  background: rgba(21, 11, 51, 0.62);
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    background-color 0.25s ease;
+}
+@media (min-width: 1024px) {
+  .catalejo-boton {
+    top: auto;
+    bottom: clamp(9.5rem, 22svh, 13rem);
+  }
+}
+.catalejo-boton[data-listo] {
+  visibility: visible;
+  opacity: 1;
+}
+.catalejo-boton:hover {
+  background: rgba(21, 11, 51, 0.88);
+}
+@media (max-width: 1023px) {
+  .catalejo-boton:not([aria-pressed="true"]) .catalejo-boton__abrir {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .catalejo-boton:not([aria-pressed="true"]) {
+    padding: 0 0.5rem;
+  }
+}
+.catalejo-boton__cerrar,
+.catalejo-boton[aria-pressed="true"] .catalejo-boton__abrir {
+  display: none;
+}
+.catalejo-boton[aria-pressed="true"] .catalejo-boton__cerrar {
+  display: inline;
+}
+
+/* La luz del faro al pasar por el titulo: la palabra se enciende un instante.
+   La clase la pone MarVivo.tsx cuando el haz apunta a quien mira. */
+.palabra-faro {
+  background-image:
+    linear-gradient(100deg, transparent 38%, #fff6e6 50%, transparent 62%),
+    linear-gradient(var(--color-accent-lift), var(--color-accent-lift));
+  background-size:
+    260% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.palabra-faro.luz-faro {
+  animation: luz-faro 1.5s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@keyframes luz-faro {
+  from {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0% 0,
+      0 0;
+  }
+}
+
+/* ============================================================
+   LA BORDA (src/components/CapabilityBand.tsx, 2026-12-24): la franja maciza
+   de la portada con la tripulacion asomada por detras.
+   ============================================================ */
+.borda {
+  position: relative;
+  /* El alto de la ola que sube desde la seccion siguiente: no tapa el texto. */
+  padding-bottom: clamp(22px, 3.2vw, 50px);
+  background: linear-gradient(180deg, #2a1660 0%, #1a0f3d 34%, #150c33 100%);
+}
+/* El pasamanos: la madera de la borda, con su filo de luz naranja. */
+.borda::before {
+  content: "";
+  position: absolute;
+  inset: -9px 0 auto;
+  z-index: 2;
+  height: 11px;
+  background: linear-gradient(180deg, #ffb473 0 2px, #5a35ad 2px 5px, #38207c 5px);
+}
+.borda__columna {
+  position: relative;
+  border-top: 1px solid rgba(179, 165, 212, 0.16);
+}
+.borda__columna:first-child {
+  border-top: 0;
+}
+.borda__puesto {
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 0 1.25rem;
+}
+.borda__puesto:focus-visible {
+  outline-offset: -4px;
+}
+/* Se recorta solo por abajo (la madera); a los lados nunca se corta a nadie. */
+.borda__asoma {
+  position: relative;
+  align-self: end;
+  height: 106px;
+  clip-path: inset(-60px -60px 0);
+}
+.borda__delfin {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: 142px;
+  max-width: none;
+  height: auto;
+  translate: -50% 6px;
+}
+.borda__texto {
+  display: block;
+  padding: 1rem 0;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .borda__columna:nth-child(2) {
+    border-top: 0;
+  }
+  .borda__columna:nth-child(even) {
+    border-left: 1px solid rgba(179, 165, 212, 0.16);
+  }
+  .borda__columna:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .borda__columna {
+    border-top: 0;
+    border-left: 1px solid rgba(179, 165, 212, 0.18);
+  }
+  .borda__columna:first-child {
+    border-left: 0;
+  }
+  .borda__puesto {
+    display: block;
+    padding: 0;
+  }
+  .borda__texto {
+    padding: 1.15rem 1.15rem 1.25rem;
+  }
+  .borda__columna:first-child .borda__texto {
+    padding-left: 0;
+  }
+  /* La ventana por la que se asoma: termina justo en el pasamanos. */
+  .borda__asoma {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 8px);
+    height: 168px;
+    pointer-events: none;
+  }
+  .borda__delfin {
+    bottom: 0;
+    left: 50%;
+    width: 232px;
+    translate: -50% 40px;
+    transition: translate 0.55s cubic-bezier(0.3, 1.45, 0.5, 1);
+    animation: borda-mece 5.5s ease-in-out calc(var(--turno) * -1.3s) infinite;
+  }
+  .borda__puesto:hover .borda__delfin,
+  .borda__puesto:focus-visible .borda__delfin {
+    translate: -50% 6px;
+  }
+  /* En ventanas bajas (laptop de 768 de alto) se asoman menos. */
+  @media (max-height: 800px) {
+    .borda__asoma {
+      height: 132px;
+    }
+    .borda__delfin {
+      width: 190px;
+    }
+  }
+}
+@keyframes borda-mece {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(1.2deg);
+  }
+}
+
+/* ============================================================
+   OLEAJE (src/components/mar/Oleaje.tsx): el borde de agua entre secciones.
+   ============================================================ */
+.oleaje {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  z-index: 3;
+  height: clamp(26px, 3.6vw, 58px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.oleaje--dentro {
+  inset: auto 0 -1px;
+}
+.oleaje--cuelga {
+  inset: -1px 0 auto;
+  transform: scaleY(-1);
+}
+.oleaje > svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 300%;
+  min-width: 2400px;
+  height: 100%;
+}
+/* La ola de atras es agua, no velo: el color de la seccion teñido de lila (con
+   transparencia, sobre el morado, salia gris). */
+.oleaje__atras {
+  color: color-mix(in srgb, currentColor 38%, #8763dd);
+  animation: oleaje 26s linear infinite reverse;
+}
+.oleaje__frente {
+  animation: oleaje 17s linear infinite;
+}
+@keyframes oleaje {
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -1007,116 +1721,6 @@ body {
     opacity: 1;
     transform: none;
   }
-}
-
-/* ============================================================
-   HERO — fondo vivo y la palabra con color (version premium, 2026-10-07;
-   ver src/components/Hero.tsx). Reemplaza al scrim y a los paneles
-   diagonales de la version anterior.
-
-   1. .hero-aurora — tres resplandores grandes (violeta, naranja, lila) que se
-      desplazan MUY despacio. Solo animan transform (compositor), nunca
-      layout; con movimiento reducido quedan quietos.
-   2. .texto-marea — la ultima palabra del titulo con el degradado de la
-      marca (naranja -> coral -> lila) y un brillo que la recorre cada tanto.
-      Es texto real (el H1 se pinta de entrada: regla de LCP).
-   3. .hero-latido — el punto de la etiqueta de arriba, que late.
-   ============================================================ */
-@keyframes hero-aurora {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(var(--ax), var(--ay), 0) scale(var(--as, 1.12));
-  }
-}
-
-.hero-aurora {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  will-change: transform;
-  animation: hero-aurora var(--dur, 18s) ease-in-out infinite alternate;
-}
-
-.hero-aurora-1 {
-  left: -10%;
-  top: -18%;
-  width: 46rem;
-  height: 34rem;
-  background: color-mix(in srgb, var(--color-brand-lift) 45%, transparent);
-  --ax: 6rem;
-  --ay: 3rem;
-  --dur: 19s;
-}
-
-.hero-aurora-2 {
-  right: -12%;
-  bottom: -26%;
-  width: 40rem;
-  height: 30rem;
-  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
-  --ax: -5rem;
-  --ay: -3rem;
-  --dur: 23s;
-}
-
-.hero-aurora-3 {
-  right: 18%;
-  top: 8%;
-  width: 26rem;
-  height: 22rem;
-  background: color-mix(in srgb, var(--color-coral) 16%, transparent);
-  --ax: -4rem;
-  --ay: 4rem;
-  --as: 1.2;
-  --dur: 27s;
-}
-
-/* Dos capas: el degradado de la marca, quieto, y encima una franja de luz que
-   lo cruza. La franja empieza y termina fuera del texto, asi la vuelta no
-   tiene salto. Es la tecnica de ShinyText de React Bits, como .texto-brillo
-   (credito y licencia ahi). */
-.texto-marea {
-  background-image:
-    linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%),
-    linear-gradient(95deg, var(--color-accent-lift) 0%, var(--color-coral) 48%, var(--color-mist) 100%);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 100% 0, 0 0;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* Un poco de aire abajo: el degradado recortado al texto no se come los
-     descendentes. */
-  padding-bottom: 0.06em;
-  animation: texto-marea 7s cubic-bezier(0.45, 0, 0.55, 1) 1.4s infinite;
-}
-
-@keyframes texto-marea {
-  0% {
-    background-position: 100% 0, 0 0;
-  }
-  45%,
-  100% {
-    background-position: 0% 0, 0 0;
-  }
-}
-
-@keyframes hero-latido {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  70%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-.hero-latido {
-  animation: hero-latido 2.4s ease-out infinite;
 }
 
 /* ============================================================
@@ -1355,4 +1959,356 @@ opacity. Con «menos movimiento» queda quieto, con el reflejo a la mitad.
   .marca-luz__luz {
     background-position: 50% 0;
   }
+}
+
+/* ============================================================
+   BANNERS DEL INICIO (src/components/home/BannersInicio.tsx, 2026-12-24)
+   Un solo descenso: el mar vivo se queda fijo detras y los banners pasan por
+   delante. La hondura oscurece de arriba abajo hasta el color del cielo de
+   noche con el que empieza Asesorias: por eso no se ve el corte.
+   ============================================================ */
+.inmersion {
+  position: relative;
+  isolation: isolate;
+  background: #0b0620;
+}
+.inmersion__mar {
+  position: sticky;
+  top: 0;
+  z-index: -2;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+}
+.inmersion__hondura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(11 6 32 / 0) 20%, rgb(11 6 32 / 0.2) 48%, rgb(11 6 32 / 0.46) 72%, rgb(11 6 32 / 0.82) 91%, #0b0620 100%);
+}
+
+.banner-mar {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--color-foam);
+}
+/* Penumbra detras del texto: se lee aunque pase un delfin. */
+.banner-mar__velo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(15 7 38 / 0.46) 12%, rgb(15 7 38 / 0.46) 40%, transparent 66%);
+}
+/* La noche de Asesorias empieza donde termina la hondura. */
+[data-escena="asesorias"].banner-mar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0b0620, rgb(11 6 32 / 0.5) 38%, transparent);
+}
+.banner-mar__cuerpo {
+  position: relative;
+  margin-inline: auto;
+  max-width: var(--container-page);
+  padding: clamp(4.5rem, 11svh, 6.5rem) 20px 0;
+}
+/* El titulo mide como mucho una parte de SU columna (cqi), no de la ventana: en
+   pantallas muy anchas la columna ya no crece y se partia en cinco lineas. */
+.banner-mar__texto {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+}
+.banner-mar__figura {
+  position: relative;
+  container-type: size;
+  margin-inline: -20px;
+  height: clamp(360px, 104vw, 620px);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .banner-mar__cuerpo {
+    padding-inline: 40px;
+  }
+  .banner-mar__figura {
+    height: clamp(420px, 68vw, 640px);
+  }
+}
+@media (min-width: 1024px) {
+  .banner-mar__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    min-height: clamp(560px, 96svh, 920px);
+    padding: 0 48px;
+  }
+  .banner-mar__figura {
+    align-self: stretch;
+    height: auto;
+    margin-inline: 0 -24px;
+  }
+  .banner-mar__velo {
+    background: radial-gradient(54% 50% at 24% 50%, rgb(15 7 38 / 0.6), transparent 100%);
+  }
+  [data-figura="izquierda"] .banner-mar__cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  }
+  [data-figura="izquierda"] .banner-mar__figura {
+    order: -1;
+    margin-inline: -24px 0;
+  }
+  [data-figura="izquierda"] .banner-mar__velo {
+    background: radial-gradient(54% 50% at 76% 50%, rgb(15 7 38 / 0.6), transparent 100%);
+  }
+}
+
+/* --- Redes: Daniel y las burbujas --- */
+.figura-daniel {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--alto-nav) + 2.5cqh);
+  height: 112cqh;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(#000 48%, transparent 78%);
+  mask-image: linear-gradient(#000 48%, transparent 78%);
+}
+.burbuja {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: clamp(calc(var(--s) * 0.68px), calc(var(--s) * 0.152cqw), calc(var(--s) * 1.25px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.85) 0 4%, transparent 11%),
+    radial-gradient(circle at 70% 80%, rgb(255 176 120 / 0.5), transparent 34%),
+    radial-gradient(circle, rgb(190 165 255 / 0.12) 46%, rgb(222 206 255 / 0.34) 66%, rgb(255 255 255 / 0.62) 70%, transparent 71%);
+  animation: burbuja var(--d) linear var(--r) infinite;
+}
+@keyframes burbuja {
+  0% {
+    transform: translate3d(0, 34cqh, 0) scale(0.72);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  32% {
+    transform: translate3d(12px, 12cqh, 0) scale(0.86);
+  }
+  62% {
+    transform: translate3d(-9px, -20cqh, 0) scale(1);
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(6px, -46cqh, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+/* --- Pauta y ChatBots: los delfines de la tripulacion --- */
+.figura-delfin {
+  position: absolute;
+  left: 50%;
+  bottom: 4cqh;
+  width: auto;
+  height: min(calc(94cqh - var(--alto-nav)), 118cqw);
+  max-width: none;
+  transform: translateX(-50%);
+  animation: figura-nada 7s ease-in-out infinite alternate;
+}
+@keyframes figura-nada {
+  from {
+    transform: translate3d(-50%, 6px, 0) rotate(-0.8deg);
+  }
+  to {
+    transform: translate3d(-50%, -12px, 0) rotate(1deg);
+  }
+}
+/* El sonar sale de la tableta; cada plataforma se enciende cuando la alcanza. */
+.sonar-aros > span {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 118cqw;
+  margin: -59cqw 0 0 -59cqw;
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 178 122 / 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sonar-aro 5.4s linear infinite;
+}
+.sonar-aros > span:nth-child(2) {
+  animation-delay: -1.8s;
+}
+.sonar-aros > span:nth-child(3) {
+  animation-delay: -3.6s;
+}
+@keyframes sonar-aro {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.ecos {
+  position: absolute;
+  inset: 0 14px;
+}
+.eco {
+  position: absolute;
+  /* De borde a borde sin salirse: 0 es la izquierda y 1 la derecha. */
+  left: calc(var(--x) * (100% - 58px));
+  animation: eco 5.4s ease-out var(--r) infinite;
+}
+@keyframes eco {
+  0% {
+    transform: scale(1);
+  }
+  6% {
+    transform: scale(1.16);
+  }
+  26%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- ChatBots: la conversacion que se atiende sola --- */
+.banner-mar__figura--crm .figura-delfin {
+  left: 60%;
+  bottom: 11cqh;
+  height: min(calc(87cqh - var(--alto-nav)), 112cqw);
+}
+.charla {
+  position: absolute;
+  left: 0;
+  bottom: 6cqh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(17.5rem, 62cqw);
+}
+/* En vertical la charla va debajo de la computadora, no encima. */
+@media (max-width: 1023px) {
+  .banner-mar__figura.banner-mar__figura--crm {
+    height: clamp(470px, 128vw, 680px);
+  }
+  .banner-mar__figura--crm .figura-delfin {
+    left: 58%;
+    top: 4cqh;
+    bottom: auto;
+    height: min(78cqh, 104cqw);
+  }
+  .charla {
+    left: 20px;
+    bottom: 5cqh;
+    width: min(17.5rem, 74cqw);
+  }
+}
+@media (min-width: 1024px) {
+  .ecos {
+    inset: 0;
+  }
+}
+.charla > p {
+  width: fit-content;
+  padding: 0.72em 0.95em;
+  border-radius: var(--radius-card);
+  font-size: clamp(15px, 2.6cqw, 17px);
+  line-height: 1.35;
+  box-shadow: 0 14px 34px -14px rgb(5 2 18 / 0.75);
+}
+.charla__cliente {
+  background: #fdf6ee;
+  color: var(--color-deep);
+}
+.charla__dofi {
+  align-self: flex-end;
+  background: #5d3bb8;
+  color: #fff;
+}
+.charla > .charla__listo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: var(--color-accent);
+  color: var(--color-deep);
+}
+.charla > p:nth-child(1) {
+  animation: charla-1 11s ease-out infinite;
+}
+.charla > p:nth-child(2) {
+  animation: charla-2 11s ease-out infinite;
+}
+.charla > p:nth-child(3) {
+  animation: charla-3 11s ease-out infinite;
+}
+.charla > p:nth-child(4) {
+  animation: charla-4 11s ease-out infinite;
+}
+@keyframes charla-1 {
+  0% { opacity: 0; transform: translateY(14px); }
+  5%, 94% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; transform: none; }
+}
+@keyframes charla-2 {
+  0%, 13% { opacity: 0; transform: translateY(14px); }
+  18%, 94% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; transform: none; }
+}
+@keyframes charla-3 {
+  0%, 30% { opacity: 0; transform: translateY(14px); }
+  35%, 94% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; transform: none; }
+}
+@keyframes charla-4 {
+  0%, 45% { opacity: 0; transform: translateY(14px); }
+  50%, 94% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; transform: none; }
+}
+
+/* --- Asesorias: la gente, a todo el ancho de su lado --- */
+@media (min-width: 1024px) {
+  .banner-mar__figura.banner-mar__figura--asesorias {
+    margin-left: min(-24px, calc((var(--container-page) - 96px - 100vw) / 2 + 12px));
+    margin-right: -3rem;
+    margin-top: 24svh;
+  }
+}
+
+/* ============================================================
+   LO QUE NO SE VE, DESCANSA (src/components/DescansoFueraDePantalla.tsx)
+   Fuera de la pantalla no corre ninguna animacion por tiempo. Las del Metodo
+   DOFI van ligadas al scroll: esas siguen, porque dicen donde esta el viaje.
+   ============================================================ */
+[data-lejos],
+[data-lejos]::before,
+[data-lejos]::after,
+[data-lejos] *,
+[data-lejos] *::before,
+[data-lejos] *::after {
+  animation-play-state: paused !important;
+}
+[data-lejos] :is(.travesia__carril, .travesia__carta, .travesia__velero, .travesia__figura, .travesia__entrega) {
+  animation-play-state: running !important;
 }

@@ -96,7 +96,7 @@ export function SmartSalesSystem() {
             <article
               style={{ animationDelay: m.delay }}
               className={[
-                "sss-modulo rounded-[20px] border bg-surface-overlay/35 backdrop-blur-[2px]",
+                "sss-modulo rounded-card border bg-surface-overlay/35 backdrop-blur-[2px]",
                 // En movil todos ocupan el ancho completo: no hay sitio para
                 // el escalonado y encogerlo solo produciria cajas pequeñas.
                 "px-4 py-3.5 md:px-6 md:py-5",
